@@ -1,0 +1,246 @@
+<section class="about-page">
+
+    <!-- Hero -->
+    <section class="about-hero">
+      <div class="container">
+        <div class="hero-content">
+
+          <span class="eyebrow">ABOUT ME</span>
+
+          <h1>
+            Building useful software
+            <span>with clean and practical solutions.</span>
+          </h1>
+
+          <p class="hero-description">
+            I'm a software developer who enjoys building web and mobile
+            applications and learning new technologies along the way.
+            I focus on creating applications that are reliable, maintainable,
+            and easy to use.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="about-introduction">
+      <div class="container">
+
+        <div class="section-grid">
+
+          <div class="section-heading">
+            <span class="eyebrow">WHO I AM</span>
+            <h2>A little bit about me</h2>
+          </div>
+
+          <div class="section-content">
+            <p>
+              I enjoy solving problems through software and turning ideas
+              into working applications. My development experience includes
+              backend APIs, web applications, databases, and mobile
+              applications.
+            </p>
+
+            <p>
+              I like understanding how systems work from end to end,
+              from the user interface and API layer to database design
+              and deployment.
+            </p>
+
+            <p>
+              I'm also continuously learning and improving my development
+              skills by working on personal projects and exploring new
+              technologies.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- What I Do -->
+    <section class="what-i-do">
+      <div class="container">
+
+        <div class="page-section-header">
+          <span class="eyebrow">WHAT I DO</span>
+          <h2>Areas I work with</h2>
+          <p>
+            These are some of the areas I enjoy working on.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card">
+            <div class="service-icon">
+              &lt;/&gt;
+            </div>
+
+            <h3>Web Development</h3>
+
+            <p>
+              Building modern web applications with structured frontend
+              and backend architectures.
+            </p>
+          </article>
+
+
+          <article class="service-card">
+            <div class="service-icon">
+              API
+            </div>
+
+            <h3>Backend & APIs</h3>
+
+            <p>
+              Developing REST APIs, authentication systems, business logic,
+              and integrations using modern backend technologies.
+            </p>
+          </article>
+
+
+          <article class="service-card">
+            <div class="service-icon">
+              DB
+            </div>
+
+            <h3>Database Development</h3>
+
+            <p>
+              Designing and working with relational databases, queries,
+              data models, and Entity Framework Core.
+            </p>
+          </article>
+
+
+          <article class="service-card">
+            <div class="service-icon">
+              APP
+            </div>
+
+            <h3>Mobile Development</h3>
+
+            <p>
+              Building cross-platform mobile applications and connecting
+              them with backend APIs and services.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section class="skills-section">
+      <div class="container">
+
+        <div class="section-grid">
+
+          <div class="section-heading">
+            <span class="eyebrow">TECHNOLOGIES</span>
+            <h2>Technical skills</h2>
+            <p>
+              Technologies and tools I work with or continue to learn.
+            </p>
+          </div>
+
+          <div class="skills-list">
+
+            @if (isSkillsLoading()) {
+              <p>Loading skills...</p>
+            } @else if (skillsErrorMessage()) {
+              <p>{{ skillsErrorMessage() }}</p>
+            } @else if (skills().length > 0) {
+
+              @for (skill of skills(); track skill.id) {
+                <div class="skill-group">
+                  <h3>{{ skill.category }}</h3>
+
+                  <div class="skill-tags">
+                    @for (tech of getTechList(skill.technologies); track tech) {
+                      <span>{{ tech }}</span>
+                    }
+                  </div>
+                </div>
+              }
+
+            }
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Development Philosophy -->
+    <section class="philosophy-section">
+      <div class="container">
+
+        <div class="philosophy-content">
+
+          <span class="eyebrow">MY APPROACH</span>
+
+          <h2>
+            Keep learning. Keep building.
+          </h2>
+
+          <p>
+            I believe the best way to improve as a developer is to keep
+            building real applications, understand the problems behind
+            them, and continuously improve the solution.
+          </p>
+
+          <p>
+            My goal is to develop software that is not only functional,
+            but also maintainable, scalable, and understandable for the
+            people who work with it.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta">
+      <div class="container">
+
+        <div class="cta-content">
+
+          <span class="eyebrow">LET'S CONNECT</span>
+
+          <h2>
+            Want to see what I've built?
+          </h2>
+
+          <p>
+            Take a look at my projects or get in touch with me.
+          </p>
+
+          <div class="cta-actions">
+
+            <a
+              routerLink="/projects"
+              class="btn btn-primary">
+              View My Projects
+            </a>
+
+            <a
+              routerLink="/contact"
+              class="btn btn-secondary">
+              Contact Me
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+</section>

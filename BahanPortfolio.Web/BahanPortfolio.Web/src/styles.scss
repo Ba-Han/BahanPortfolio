@@ -1,0 +1,240 @@
+/* ========================================
+   Global Theme Variables
+======================================== */
+
+:root {
+
+  /* =========================
+     Backgrounds
+  ========================= */
+
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f5f5;
+  --color-bg-card: #ffffff;
+  --color-bg-hover: #F08080;
+  --color-bg-input: #ffffff;
+
+
+  /* =========================
+     Text
+  ========================= */
+
+  --color-text-primary: #222222;
+  --color-text-secondary: #666666;
+  --color-text-muted: #888888;
+  --color-text-disabled: #aaaaaa;
+
+
+  /* =========================
+     Borders
+  ========================= */
+
+  --color-border: #F08080;
+  --color-border-strong: #F08080;
+
+
+  /* =========================
+     Buttons / Accent
+  ========================= */
+
+  --color-accent: #F08080;
+  --color-accent-hover: #000000;
+  --color-accent-text: #ffffff;
+
+
+  /* =========================
+     Links
+  ========================= */
+
+  --color-link: #222222;
+  --color-link-hover: #F08080;
+
+
+  /* =========================
+     Code / Developer UI
+  ========================= */
+
+  --color-code-bg: #1d1d1d;
+  --color-code-text: #dddddd;
+
+
+  /* =========================
+     Status
+  ========================= */
+
+  --color-error: #F08080;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fecaca;
+
+  --color-success: #18794e;
+  --color-success-bg: #e7f6ec;
+  --color-success-border: #b7e1c4;
+
+  --color-read: #32cd32;
+  --color-unread: #F08080;
+
+
+  /* =========================
+     Focus
+  ========================= */
+
+  --color-focus: #555555;
+  --color-focus-ring: rgba(34, 34, 34, 0.12);
+
+
+  /* =========================
+     Shadows
+  ========================= */
+
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.10);
+
+
+  /* =========================
+     Radius
+  ========================= */
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+
+/* ========================================
+   Dark Theme
+======================================== */
+
+[data-theme="dark"] {
+
+  /* =========================
+     Backgrounds
+  ========================= */
+
+  --color-bg-primary: #111111;
+  --color-bg-secondary: #1a1a1a;
+  --color-bg-card: #1d1d1d;
+  --color-bg-hover: #F08080;
+  --color-bg-input: #1d1d1d;
+
+
+  /* =========================
+     Text
+  ========================= */
+
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #b5b5b5;
+  --color-text-muted: #888888;
+  --color-text-disabled: #666666;
+
+
+  /* =========================
+     Borders
+  ========================= */
+
+  --color-border: #F08080;
+  --color-border-strong: #f5f5f5;
+
+
+  /* =========================
+     Buttons / Accent
+  ========================= */
+
+  --color-accent: #ffffff;
+  --color-accent-hover: #F08080;
+  --color-accent-text: #111111;
+
+
+  /* =========================
+     Links
+  ========================= */
+
+  --color-link: #f5f5f5;
+  --color-link-hover: #F08080;
+
+
+  /* =========================
+     Code / Developer UI
+  ========================= */
+
+  --color-code-bg: #0d0d0d;
+  --color-code-text: #dddddd;
+
+
+  /* =========================
+     Status
+  ========================= */
+
+  --color-error: #F08080;
+  --color-error-bg: #35191d;
+  --color-error-border: #6b2932;
+
+  --color-success: #65d48a;
+  --color-success-bg: #183322;
+  --color-success-border: #285b3a;
+
+  --color-read: #32cd32;
+  --color-unread: #f5f5f5;
+
+
+  /* =========================
+     Focus
+  ========================= */
+
+  --color-focus: #bbbbbb;
+  --color-focus-ring: rgba(255, 255, 255, 0.12);
+
+
+  /* =========================
+     Shadows
+  ========================= */
+
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+
+  /* =========================
+     Radius
+  ========================= */
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+
+/* ========================================
+   Global Base Styles
+======================================== */
+
+html {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+body {
+  margin: 0;
+
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+
+/* ========================================
+   Global Box Sizing
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

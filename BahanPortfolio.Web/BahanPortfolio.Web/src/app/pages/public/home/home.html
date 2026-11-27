@@ -1,0 +1,285 @@
+<section class="hero">
+  <div class="container">
+
+    @if (isHeroLoading()) {
+      <p class="hero-status">Loading...</p>
+    } @else if (heroErrorMessage()) {
+      <p class="hero-status">{{ heroErrorMessage() }}</p>
+    } @else if (siteSetting(); as setting) {
+
+      <div class="hero-grid">
+
+        <div class="hero-content">
+
+          <p class="eyebrow">
+            {{ setting.eyebrowTitle }}
+          </p>
+
+          <h1>
+            Hi, I'm <span>{{ setting.fullName }}.</span>
+          </h1>
+
+          <h2>
+            {{ setting.heroHeadline }}
+          </h2>
+
+          <p class="description">
+            {{ setting.heroDescription }}
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              routerLink="/projects"
+              class="btn secondary">
+              View My Projects
+            </a>
+
+            <a
+              routerLink="/contact"
+              class="btn secondary">
+              Contact Me
+            </a>
+
+            @if (setting.cvUrl) {
+              <a
+                [href]="getCvUrl(setting.cvUrl)"
+                class="btn secondary"
+                target="_blank"
+                rel="noopener noreferrer">
+                View & Download CV
+              </a>
+            }
+
+          </div>
+
+          @if (heroTechnologies().length > 0) {
+            <div class="hero-technologies">
+              @for (tech of heroTechnologies(); track tech) {
+                <span>{{ tech }}</span>
+              }
+            </div>
+          }
+
+        </div>
+
+        @if (setting.profileImageUrl) {
+          <div class="hero-visual">
+            <div class="profile-card">
+              <img
+                [src]="getImageUrl(setting.profileImageUrl)"
+                [alt]="setting.fullName"
+                class="profile-image"
+              />
+            </div>
+          </div>
+        }
+
+      </div>
+
+    }
+
+  </div>
+</section>
+
+<section class="skills">
+  <div class="container">
+
+    <h2>Technical skills</h2>
+    <p class="skills-subtitle">
+      Technologies and tools I work with or continue to learn.
+    </p>
+
+    @if (isSkillsLoading()) {
+      <p>Loading skills...</p>
+    } @else if (skillsErrorMessage()) {
+      <p>{{ skillsErrorMessage() }}</p>
+    } @else if (skills().length > 0) {
+
+      <div class="skills-grid">
+        @for (skill of skills(); track skill.id) {
+          <div class="skill-card">
+            <h3>{{ skill.category }}</h3>
+            <p>{{ skill.technologies }}</p>
+          </div>
+        }
+      </div>
+
+    }
+
+    <a
+      routerLink="/about"
+      routerLinkActive="active"
+      class="view-about">
+      More about me →
+    </a>
+
+  </div>
+</section>
+
+<section class="featured">
+  <div class="container">
+
+    <h2>Featured Projects</h2>
+
+    <p class="featured-subtitle">
+      Take a look at some of the projects I've worked on.
+    </p>
+
+    @if (isProjectsLoading()) {
+      <p class="loading">Loading projects...</p>
+    } @else if (projectsErrorMessage()) {
+      <p class="error">{{ projectsErrorMessage() }}</p>
+    } @else if (featuredProjects().length > 0) {
+
+      <div class="projects-grid">
+
+        @for (project of featuredProjects(); track project.id) {
+
+          <article class="project-card">
+
+            @if (project.imageUrl) {
+              <img
+                [src]="getImageUrl(project.imageUrl)"
+                [alt]="project.title"
+                class="project-image">
+            }
+
+            <div class="project-content">
+
+              <div class="project-title-row">
+                <h3>{{ project.title }}</h3>
+
+                @if (project.startYear) {
+                  <span class="project-year">
+                    {{ project.startYear }} - {{ project.endYear ?? 'Present' }}
+                  </span>
+                }
+              </div>
+
+              <p>{{ project.description }}</p>
+
+              @if (project.technologies) {
+                <p class="technologies">
+                  {{ project.technologies }}
+                </p>
+              }
+
+              <div class="project-links">
+
+                <a [routerLink]="['/projects', project.id]">
+                  View Details
+                </a>
+
+                @if (project.projectUrl) {
+                  <a
+                    [href]="project.projectUrl"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View Project
+                  </a>
+                }
+
+                @if (project.githubUrl) {
+                  <a
+                    [href]="project.githubUrl"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                }
+
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+    <a routerLink="/projects" class="view-projects">
+      View all projects →
+    </a>
+
+  </div>
+</section>
+
+@if (siteSetting(); as setting) {
+  <section class="contact-cta">
+    <div class="container">
+
+      <h2>Contact & Connect</h2>
+
+      <p class="cta-subtitle">
+        Let's connect and build something great together.
+      </p>
+
+      <div class="cta-card">
+
+        <div class="cta-content">
+          <p class="eyebrow">Get In Touch</p>
+          <h2>Have a project in mind or want to collaborate?</h2>
+          <p class="cta-description">
+            I'm always open to discussing new web development projects, full-stack opportunities, or technical ideas.
+          </p>
+
+          <div class="cta-actions">
+            <a
+              routerLink="/contact"
+              class="btn primary">
+              Contact Me →
+            </a>
+
+            @if (setting.email) {
+              <button
+                type="button"
+                class="btn secondary"
+                (click)="copyEmail(setting.email)">
+                {{ emailCopied() ? '✓ Email Copied' : setting.email }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="cta-links">
+          <span class="cta-links-label">Connect elsewhere</span>
+
+          <div class="social-pills">
+            @if (setting.githubUrl) {
+              <a
+                [href]="setting.githubUrl"
+                target="_blank"
+                rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            }
+
+            @if (setting.linkedInUrl) {
+              <a
+                [href]="setting.linkedInUrl"
+                target="_blank"
+                rel="noopener noreferrer">
+                LinkedIn ↗
+              </a>
+            }
+
+            @if (setting.cvUrl) {
+              <a
+                [href]="getCvUrl(setting.cvUrl)"
+                target="_blank"
+                rel="noopener noreferrer">
+                Resume / CV ↗
+              </a>
+            }
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+}

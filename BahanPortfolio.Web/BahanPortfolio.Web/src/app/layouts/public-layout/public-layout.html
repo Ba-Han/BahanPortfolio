@@ -1,0 +1,195 @@
+<header class="public-header">
+  <nav class="navbar">
+
+    <div class="container navbar-container">
+
+      <!-- Logo -->
+
+      <a
+        routerLink="/"
+        class="logo"
+        (click)="closeMenu()">
+
+        BaHan.Dev
+
+      </a>
+
+
+      <!-- Desktop Navigation -->
+
+      <div class="nav-links">
+
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }">
+
+          Home
+
+        </a>
+
+        <a
+          routerLink="/projects"
+          routerLinkActive="active">
+
+          Projects
+
+        </a>
+
+        <a
+          routerLink="/about"
+          routerLinkActive="active">
+
+          About Me
+
+        </a>
+
+        <a
+          routerLink="/contact"
+          routerLinkActive="active">
+
+          Contact Me
+
+        </a>
+
+        <a
+          routerLink="/admin/login"
+          class="admin-link">
+
+          Admin
+
+        </a>
+
+        <!-- Desktop Theme Toggle -->
+        <button
+          type="button"
+          class="theme-toggle"
+          (click)="toggleTheme()"
+          [attr.aria-label]="'Switch to ' + (theme() === 'light' ? 'dark' : 'light') + ' mode'">
+          @if (theme() === 'light') {
+            <span>☾</span>
+          } @else {
+            <span>☀</span>
+          }
+        </button>
+
+      </div>      
+
+      <!-- Header Actions (Visible on both Desktop and Mobile) -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle mobile-only-toggle"
+          (click)="toggleTheme()"
+          [attr.aria-label]="'Switch to ' + (theme() === 'light' ? 'dark' : 'light') + ' mode'">
+          @if (theme() === 'light') {
+            <span>☾</span>
+          } @else {
+            <span>☀</span>
+          }
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          class="menu-toggle"
+          [class.open]="isMenuOpen"
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="isMenuOpen"
+          aria-label="Toggle navigation menu">
+          @if (isMenuOpen) {
+            <span class="close-icon">×</span>
+          } @else {
+            <span class="hamburger-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          }
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation -->
+
+    <div
+      class="mobile-menu"
+      [class.open]="isMenuOpen">
+
+      <div class="container mobile-menu-inner">
+
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeMenu()">
+
+          Home
+
+        </a>
+
+        <a
+          routerLink="/projects"
+          routerLinkActive="active"
+          (click)="closeMenu()">
+
+          Projects
+
+        </a>
+
+        <a
+          routerLink="/about"
+          routerLinkActive="active"
+          (click)="closeMenu()">
+
+          About Me
+
+        </a>
+
+        <a
+          routerLink="/contact"
+          routerLinkActive="active"
+          (click)="closeMenu()">
+
+          Contact Me
+
+        </a>
+
+        <a
+          routerLink="/admin/login"
+          class="mobile-admin-link"
+          (click)="closeMenu()">
+
+          Admin
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+</header>
+
+<main class="public-content">
+
+  <router-outlet></router-outlet>
+
+</main>
+
+
+<footer class="public-footer">
+
+  <div class="container">
+
+    @if (siteSetting(); as setting) {
+      <p>
+        © {{ setting.footerCopyrightText }} {{ setting.fullName }}. All rights reserved.
+      </p>
+    }
+
+  </div>
+
+</footer>

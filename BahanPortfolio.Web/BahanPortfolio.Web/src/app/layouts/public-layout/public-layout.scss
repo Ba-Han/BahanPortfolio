@@ -1,0 +1,551 @@
+/* ========================================
+   Container
+======================================== */
+
+.container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   Header
+======================================== */
+
+.public-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: var(--color-bg-primary);
+
+  border-bottom: 1px solid var(--color-border);
+
+  backdrop-filter: blur(10px);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+/* ========================================
+   Navbar
+======================================== */
+
+.navbar {
+  position: relative;
+}
+
+.navbar-container {
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+/* ========================================
+   Logo
+======================================== */
+
+.logo {
+  color: var(--color-text-primary);
+
+  font-size: 24px;
+  font-weight: 800;
+
+  letter-spacing: -0.5px;
+
+  text-decoration: none;
+
+  transition:
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.logo:hover {
+  color: var(--color-link-hover);
+
+  transform: translateY(-1px);
+}
+
+
+/* ========================================
+   Desktop Navigation
+======================================== */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+}
+
+.nav-links a {
+  position: relative;
+
+  padding: 8px 0;
+
+  color: var(--color-text-primary);
+
+  font-size: 15px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    color 0.25s ease;
+}
+
+
+/* ========================================
+   Navigation Underline Animation
+======================================== */
+
+.nav-links a:not(.admin-link)::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--color-link-hover);
+
+  transition:
+    width 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.nav-links a:not(.admin-link):hover::after,
+.nav-links a:not(.admin-link).active::after {
+  width: 100%;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-link-hover);
+}
+
+
+/* ========================================
+   Admin Button
+======================================== */
+
+.admin-link {
+  padding: 9px 16px !important;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 7px;
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary) !important;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.admin-link:hover {
+  background: var(--color-bg-secondary);
+
+  color: var(--color-text-primary) !important;
+
+  border-color: var(--color-border-strong);
+
+  transform: translateY(-1px);
+}
+
+
+/* ========================================
+   Mobile Menu Button
+======================================== */
+
+.menu-toggle {
+  display: none;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 8px;
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.menu-toggle:hover {
+  background: var(--color-bg-secondary);
+
+  border-color: var(--color-border-strong);
+}
+
+
+/* ========================================
+   Hamburger
+======================================== */
+
+.hamburger-icon {
+  display: flex;
+
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 5px;
+}
+
+.hamburger-icon span {
+  display: block;
+
+  width: 19px;
+  height: 2px;
+
+  background: var(--color-text-primary);
+
+  border-radius: 2px;
+
+  transition:
+    background-color 0.25s ease;
+}
+
+
+/* ========================================
+   Close Icon
+======================================== */
+
+.close-icon {
+  font-size: 30px;
+
+  line-height: 1;
+
+  color: var(--color-text-primary);
+
+  transition:
+    color 0.25s ease;
+}
+
+
+/* ========================================
+   Mobile Menu
+======================================== */
+
+.mobile-menu {
+  display: none;
+
+  border-top: 1px solid var(--color-border);
+
+  background: var(--color-bg-primary);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.mobile-menu-inner {
+  display: flex;
+
+  flex-direction: column;
+
+  padding-top: 12px;
+  padding-bottom: 20px;
+}
+
+.mobile-menu a {
+  display: block;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid var(--color-border);
+
+  color: var(--color-text-primary);
+
+  font-size: 16px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.mobile-menu a:last-child {
+  border-bottom: none;
+}
+
+.mobile-menu a:hover,
+.mobile-menu a.active {
+  color: var(--color-link-hover);
+}
+
+
+/* ========================================
+   Mobile Admin Button
+======================================== */
+
+.mobile-admin-link {
+  margin-top: 12px;
+
+  padding: 12px 16px !important;
+
+  border: 1px solid var(--color-border) !important;
+
+  border-radius: 7px;
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary) !important;
+
+  text-align: center;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.mobile-admin-link:hover {
+  background: var(--color-bg-secondary);
+
+  border-color: var(--color-border-strong) !important;
+}
+
+
+/* ========================================
+   Main Content
+======================================== */
+
+.public-content {
+  min-height: calc(100vh - 152px);
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+
+/* ========================================
+   Footer
+======================================== */
+
+.public-footer {
+  padding: 24px 0;
+
+  border-top: 1px solid var(--color-border);
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-secondary);
+
+  font-size: 14px;
+
+  text-align: center;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.public-footer p {
+  margin: 0;
+}
+
+
+/* ========================================
+   Header Actions
+======================================== */
+
+.header-actions {
+  display: none;
+
+  align-items: center;
+
+  gap: 1rem;
+}
+
+
+/* ========================================
+   Theme Toggle
+======================================== */
+
+.theme-toggle {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 50%;
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary);
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--color-bg-secondary);
+
+  border-color: var(--color-border-strong);
+
+  transform: rotate(10deg);
+}
+
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible,
+.nav-links a:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   Tablet / Mobile
+======================================== */
+
+@media (max-width: 768px) {
+
+  .container {
+    width: min(100% - 32px, 1200px);
+  }
+
+  .navbar-container {
+    min-height: 68px;
+  }
+
+
+  /* Hide desktop navigation */
+
+  .nav-links {
+    display: none;
+  }
+
+
+  /* Show hamburger */
+
+  .mobile-only-toggle,
+  .menu-toggle {
+    display: flex;
+  }
+
+
+  /* Show mobile menu */
+
+  .mobile-menu.open {
+    display: block;
+  }
+
+
+  /* Header actions */
+
+  .header-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 1rem;
+  }
+
+
+  /* Theme button on mobile */
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+
+  /* Mobile Admin */
+
+  .mobile-admin-link {
+    margin-top: 12px;
+  }
+}
+
+
+/* ========================================
+   Small Mobile
+======================================== */
+
+@media (max-width: 480px) {
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .navbar-container {
+    min-height: 64px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mobile-menu a {
+    padding: 13px 0;
+  }
+
+  .public-footer {
+    padding: 20px 0;
+  }
+
+  .header-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.75rem;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,105 @@
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+
+    <div class="admin-logo">
+      Admin Panel
+    </div>
+
+    <nav class="admin-nav">
+
+      <a routerLink="/admin/dashboard"
+         routerLinkActive="active">
+        Dashboard
+      </a>
+
+      <a routerLink="/admin/projects"
+         routerLinkActive="active">
+        Projects
+      </a>
+
+      <a routerLink="/admin/skills"
+         routerLinkActive="active">
+        Skills
+      </a>
+
+      <a routerLink="/admin/messages"
+         routerLinkActive="active">
+        Contact Messages
+      </a>
+
+      <!-- Added Submenu Group -->
+      <div class="admin-nav-group">
+
+        <button
+          type="button"
+          class="admin-nav-button admin-nav-parent"
+          [class.active]="isSettingsRouteActive()"
+          [attr.aria-expanded]="isSettingsOpen()"
+          (click)="toggleSettingsMenu()">
+          <span>Settings</span>
+          <span class="nav-chevron" [class.open]="isSettingsOpen()">▾</span>
+        </button>
+
+        @if (isSettingsOpen()) {
+          <div class="admin-nav-submenu">
+            <a
+              routerLink="/admin/settings/home"
+              routerLinkActive="active">
+              Profile Settings
+            </a>
+          </div>
+        }
+
+      </div>
+
+      <a routerLink="/"
+         target="_blank">
+        View Website
+      </a>
+
+    </nav>
+
+    @if (isLoggedIn()) {
+      <div class="admin-sidebar-footer">
+
+        <button
+          type="button"
+          class="logout-button"
+          (click)="logout()">
+          Logout
+        </button>
+
+      </div>
+    }
+
+  </aside>
+
+  <div class="admin-main">
+
+    <header class="admin-header">
+      <h1>Admin</h1>
+
+      <!-- Theme Toggle -->
+      <button
+        type="button"
+        class="theme-toggle"
+        (click)="toggleTheme()"
+        [attr.aria-label]="'Switch to ' + (theme() === 'light' ? 'dark' : 'light') + ' mode'">
+
+        @if (theme() === 'light') {
+          <span>☾</span>
+        } @else {
+          <span>☀</span>
+        }
+
+      </button>
+    </header>    
+
+    <main class="admin-content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>

@@ -1,0 +1,258 @@
+<section class="message-detail-page">
+
+  <div class="page-header">
+
+    <a
+      routerLink="/admin/messages"
+      class="back-link">
+
+      ← Back to Messages
+
+    </a>
+
+  </div>
+
+
+  @if (isLoading()) {
+
+    <div class="state-message">
+
+      <div class="loading-spinner"></div>
+
+      <p>
+        Loading message...
+      </p>
+
+    </div>
+
+  }
+
+
+  @else if (errorMessage()) {
+
+    <div
+      class="state-message error-state"
+      role="alert">
+
+      <div class="state-icon">
+        !
+      </div>
+
+      <h3>
+        Unable to load message
+      </h3>
+
+      <p>
+        {{ errorMessage() }}
+      </p>
+
+      <a
+        routerLink="/admin/messages"
+        class="btn btn-primary">
+
+        Back to Messages
+
+      </a>
+
+    </div>
+
+  }
+
+
+  @else if (message(); as msg) {
+
+    <article class="message-detail-card">
+
+      <div class="message-detail-header">
+
+        <div>
+
+          <span class="eyebrow">
+            MESSAGE
+          </span>
+
+          <h1>
+            {{ msg.subject }}
+          </h1>
+
+        </div>
+
+        @if (msg.isRead) {
+
+          <span class="read-status">
+            Read
+          </span>
+
+        } @else {
+
+          <span class="unread-status">
+            Unread
+          </span>
+
+        }
+
+      </div>
+
+
+      <div class="message-information">
+
+        <div class="information-item">
+
+          <span class="information-label">
+            From
+          </span>
+
+          <strong>
+            {{ msg.name }}
+          </strong>
+
+        </div>
+
+        <div class="information-item">
+
+          <span class="information-label">
+            Email
+          </span>
+
+          <a
+            [href]="'mailto:' + msg.email">
+
+            {{ msg.email }}
+
+          </a>
+
+        </div>
+
+        <div class="information-item">
+
+          <span class="information-label">
+            Received
+          </span>
+
+          <strong>
+            {{ msg.createdAt | date:'MMM d, y, h:mm a' }}
+          </strong>
+
+        </div>
+
+        <div class="information-item">
+
+          <span class="information-label">
+            Phone
+          </span>
+
+          <strong>
+            {{ msg.phone }}
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <div class="message-content">
+
+        <span class="information-label">
+          Message
+        </span>
+
+        <p>
+          {{ msg.message }}
+        </p>
+
+      </div>
+
+
+      <div class="message-actions">
+
+        <a
+          [href]="'mailto:' + msg.email"
+          class="btn btn-primary">
+
+          Reply by Email
+
+        </a>
+
+        <a
+          routerLink="/admin/messages"
+          class="btn btn-secondary">
+
+          Back to Messages
+
+        </a>       
+
+        <button
+          type="button"
+          class="btn btn-danger"
+          (click)="deleteMessage()">
+
+          Delete Message
+
+        </button>
+
+      </div>
+
+    </article>
+
+  }
+
+</section>
+
+@if (showDeleteConfirmation()) {
+
+  <div
+    class="delete-overlay"
+    role="presentation">
+
+    <div
+      class="delete-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="delete-dialog-title">
+
+      <div class="delete-dialog-icon">
+        !
+      </div>
+
+      <h2 id="delete-dialog-title">
+        Delete this message?
+      </h2>
+
+      <p>
+        This action cannot be undone. Are you sure you want to permanently
+        delete this message?
+      </p>
+
+      <div class="delete-dialog-actions">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="isDeleting()"
+          (click)="cancelDelete()">
+
+          Cancel
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-danger"
+          [disabled]="isDeleting()"
+          (click)="confirmDelete()">
+
+          @if (isDeleting()) {
+            Deleting...
+          } @else {
+            Delete Message
+          }
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}

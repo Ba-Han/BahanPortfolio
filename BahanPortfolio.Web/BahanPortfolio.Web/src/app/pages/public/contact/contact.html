@@ -1,0 +1,376 @@
+<section class="contact-page">
+
+  <!-- Hero -->
+  <section class="contact-hero">
+    <div class="container">
+
+      <div class="hero-content">
+
+        <span class="eyebrow">GET IN TOUCH</span>
+
+        <h1>
+          Let's talk about
+          <span>your next project.</span>
+        </h1>
+
+        <p>
+          Whether you have a project idea, a question, or simply want
+          to connect, feel free to send me a message.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="contact-content">
+    <div class="container">
+
+      <div class="contact-grid">
+
+        <!-- Contact Information -->
+        <div class="contact-info">
+
+          <span class="eyebrow">CONTACT</span>
+
+          <h2>
+            I'd love to hear from you.
+          </h2>
+
+          <p>
+            You can contact me using the form or through one of the
+            channels below.
+          </p>
+
+
+          <!-- Email -->
+          <div class="contact-item">
+
+            <div class="contact-icon">
+              @
+            </div>
+
+            <div>
+              <span class="contact-label">Email</span>
+
+              <a href="mailto:khunbahan.kbh1234@gmail.com">
+                khunbahan.kbh1234@gmail.com
+              </a>
+            </div>
+
+          </div>
+
+
+          <!-- GitHub -->
+          <div class="contact-item">
+
+            <div class="contact-icon">
+              GH
+            </div>
+
+            <div>
+              <span class="contact-label">GitHub</span>
+
+              <a
+                href="https://github.com/Ba-Han"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                github.com/Ba-Han
+
+              </a>
+            </div>
+
+          </div>
+
+
+          <!-- LinkedIn -->
+          <div class="contact-item">
+
+            <div class="contact-icon">
+              in
+            </div>
+
+            <div>
+              <span class="contact-label">LinkedIn</span>
+
+              <a
+                href="https://www.linkedin.com/in/ba-han"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                linkedin.com/in/ba-han
+
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrapper">
+
+          @if (submitted()) {
+
+            <div class="success-message">
+
+              <div class="success-icon">
+                ✓
+              </div>
+
+              <h3>Message submitted</h3>
+
+              <p>
+                Thank you for reaching out. I'll get back to you as
+                soon as possible.
+              </p>
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="submitted.set(false); errorMessage.set('')">
+
+                Send another message
+
+              </button>
+
+            </div>
+
+          } @else {
+
+            @if (errorMessage()) {
+
+              <div
+                class="error-message"
+                role="alert">
+
+                <div class="error-icon">
+                  !
+                </div>
+
+                <div>
+                  <strong>
+                    Unable to send message
+                  </strong>
+
+                  <p>
+                    {{ errorMessage() }}
+                  </p>
+                </div>
+
+              </div>
+
+            }
+
+            <form
+                #contactForm="ngForm"
+                class="contact-form"
+                (ngSubmit)="submitForm(contactForm)"
+                novalidate>
+
+                <!-- Name -->
+                <div class="form-group">
+
+                  <label for="name">
+                    Name
+                  </label>
+
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    [(ngModel)]="name"
+                    #nameField="ngModel"
+                    placeholder="Your name"
+                    required>
+
+                  @if (
+                    formSubmitted() &&
+                    nameField.invalid
+                  ) {
+
+                    <span class="validation-message">
+                      Name is required.
+                    </span>
+
+                  }
+
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+
+                  <label for="email">
+                    Email
+                  </label>
+
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    [(ngModel)]="email"
+                    #emailField="ngModel"
+                    placeholder="you@example.com"
+                    required>
+
+                  @if (
+                    formSubmitted() &&
+                    emailField.errors?.['required']
+                  ) {
+
+                    <span class="validation-message">
+                      Email is required.
+                    </span>
+
+                  }
+
+                  @if (
+                    formSubmitted() &&
+                    emailField.errors?.['email']
+                  ) {
+
+                    <span class="validation-message">
+                      Please enter a valid email address.
+                    </span>
+
+                  }
+
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+
+                  <label for="phone">
+                    Phone
+                    <span class="optional-label">(Optional)</span>
+                  </label>
+
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    [(ngModel)]="phone"
+                    #phoneField="ngModel"
+                    placeholder="+95 9 123 456 789">
+
+                </div>
+
+
+                <!-- Subject -->
+                <div class="form-group">
+
+                  <label for="subject">
+                    Subject
+                  </label>
+
+                  <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    [(ngModel)]="subject"
+                    #subjectField="ngModel"
+                    placeholder="What would you like to discuss?"
+                    required>
+
+                  @if (
+                    formSubmitted() &&
+                    subjectField.invalid
+                  ) {
+
+                    <span class="validation-message">
+                      Subject is required.
+                    </span>
+
+                  }
+
+                </div>
+
+
+                <!-- Message -->
+                <div class="form-group">
+
+                  <label for="message">
+                    Message
+                  </label>
+
+                  <textarea
+                    id="message"
+                    name="message"
+                    [(ngModel)]="message"
+                    #messageField="ngModel"
+                    placeholder="Write your message here..."
+                    rows="7"
+                    required>
+                  </textarea>
+
+                  @if (
+                    formSubmitted() &&
+                    messageField.invalid
+                  ) {
+
+                    <span class="validation-message">
+                      Message is required.
+                    </span>
+
+                  }
+
+                </div>
+
+
+                <!-- Submit -->
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  [disabled]="isSubmitting()">
+
+                  @if (isSubmitting()) {
+                    Sending...
+                  } @else {
+                    Send Message
+                  }
+
+                </button>
+
+            </form>
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="contact-bottom">
+    <div class="container">
+
+      <div class="bottom-content">
+
+        <span class="eyebrow">EXPLORE</span>
+
+        <h2>
+          Want to see what I've been building?
+        </h2>
+
+        <p>
+          Take a look at some of my projects and development work.
+        </p>
+
+        <a
+          routerLink="/projects"
+          class="btn btn-primary">
+
+          View Projects
+
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+</section>

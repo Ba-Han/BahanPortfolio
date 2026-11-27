@@ -1,0 +1,472 @@
+/* ========================================
+   Admin Skills
+======================================== */
+
+.admin-skills {
+  width: 100%;
+  color: var(--color-text-primary);
+  transition: color 0.25s ease;
+}
+
+/* ========================================
+   Page Header
+======================================== */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.page-header h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: var(--color-text-primary);
+  transition: color 0.25s ease;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--color-text-muted);
+  transition: color 0.25s ease;
+}
+
+/* ========================================
+   Add Skill Button
+======================================== */
+
+.add-skill-button {
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  padding: 10px 16px;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.add-skill-button:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+/* ========================================
+   Loading / Empty / Error States
+======================================== */
+
+.loading-state,
+.empty-state,
+.error-state {
+  padding: 30px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.error-state {
+  color: var(--color-error);
+}
+
+/* ========================================
+   Skills Table Container & Table
+======================================== */
+
+.skills-table-container {
+  overflow-x: auto;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.skills-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--color-text-primary);
+  transition: color 0.25s ease;
+}
+
+.skills-table th,
+.skills-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.skills-table th {
+  background: var(--color-bg-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.skills-table td {
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.skills-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.skills-table tbody tr:hover {
+  background: var(--color-bg-secondary);
+}
+
+.skills-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ========================================
+   Status Badge & Visibility Control
+======================================== */
+
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.status.visible {
+  background: #e7f6ec;
+  color: #18794e;
+}
+
+.status.hidden {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+}
+
+.visibility-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.visibility-button {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  border-radius: 5px;
+  padding: 5px 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.visibility-button:hover {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-text-secondary);
+}
+
+.visibility-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Skill Actions
+======================================== */
+
+.skill-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-button {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  border-radius: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.action-button:hover {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-text-secondary);
+  transform: translateY(-1px);
+}
+
+.delete-button {
+  color: var(--color-error);
+  border-color: var(--color-border-strong);
+}
+
+.delete-button:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Skill Form Container & Inputs
+======================================== */
+
+.skill-form-container {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.skill-form-header {
+  margin-bottom: 24px;
+}
+
+.skill-form-header h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: var(--color-text-primary);
+}
+
+.skill-form-header p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.skill-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font: inherit;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-text-primary);
+  box-shadow: 0 0 0 3px var(--color-bg-secondary);
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.form-checkbox label {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.cancel-button,
+.create-button {
+  border-radius: 6px;
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.cancel-button {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.cancel-button:hover {
+  background: var(--color-bg-primary);
+  border-color: var(--color-text-primary);
+  transform: translateY(-1px);
+}
+
+.create-button {
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.create-button:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.cancel-button:disabled,
+.create-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-error {
+  background: var(--color-bg-secondary);
+  color: var(--color-error);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+}
+
+.input-error {
+  border-color: var(--color-error) !important;
+}
+
+.field-error {
+  color: var(--color-error);
+  font-size: 13px;
+}
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+  }
+
+  .add-skill-button {
+    width: 100%;
+  }
+
+  .skills-table th,
+  .skills-table td {
+    padding: 12px;
+  }
+
+  .skill-form-container {
+    padding: 20px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .cancel-button,
+  .create-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header h2 {
+    font-size: 24px;
+  }
+
+  .skill-form-container {
+    padding: 16px;
+  }
+
+  .skills-table th,
+  .skills-table td {
+    padding: 10px;
+  }
+
+  .skill-actions {
+    flex-direction: column;
+  }
+
+  .action-button,
+  .visibility-button {
+    width: 100%;
+  }
+}

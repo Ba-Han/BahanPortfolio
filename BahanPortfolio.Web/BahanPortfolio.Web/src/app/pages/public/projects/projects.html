@@ -1,0 +1,117 @@
+<section class="projects-page">
+
+  <div class="container">
+
+    <div class="page-header">
+      <h1>My Projects</h1>
+
+      <p>
+        Here are some of the projects I have worked on.
+      </p>
+    </div>
+
+    @if (isLoading()) {
+      <p class="loading">
+        Loading projects...
+      </p>
+    }
+
+    @if (errorMessage()) {
+      <p class="error">
+        {{ errorMessage() }}
+      </p>
+    }
+
+    @if (!isLoading() && !errorMessage() && projects().length === 0) {
+      <p class="empty">
+        No projects available.
+      </p>
+    }
+
+    @if (!isLoading() && projects().length > 0) {
+
+      <div class="projects-grid">
+
+        @for (project of projects(); track project.id) {
+
+          <article class="project-card">
+
+            @if (project.imageUrl) {
+              <img
+                [src]="getImageUrl(project.imageUrl)"
+                [alt]="project.title"
+                class="project-image">
+            }
+
+            <div class="project-content">
+
+             <div class="project-title-row">
+
+                <h2>
+                  {{ project.title }}
+                </h2>
+
+                @if (project.startYear) {
+                  <span class="project-year">
+                    {{ project.startYear }} -
+                    {{ project.endYear ?? 'Present' }}
+                  </span>
+                }
+
+              </div>
+
+              <p>
+                {{ project.description }}
+              </p>
+
+              @if (project.technologies) {
+                <p class="technologies">
+                  {{ project.technologies }}
+                </p>
+              }
+
+              <div class="project-links">
+
+                <a [routerLink]="['/projects', project.id]">
+
+                  View Details
+
+                </a>
+
+                @if (project.projectUrl) {
+                  <a
+                    [href]="project.projectUrl"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    View Project
+                    
+                  </a>
+                }
+
+                @if (project.githubUrl) {
+                  <a
+                    [href]="project.githubUrl"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    GitHub              
+                    
+                  </a>
+                }
+
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

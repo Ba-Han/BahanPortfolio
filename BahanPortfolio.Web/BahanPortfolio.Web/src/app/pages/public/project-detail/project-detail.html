@@ -1,0 +1,259 @@
+<section class="project-detail-page">
+
+  <div class="container">
+
+    <!-- Loading -->
+    @if (isLoading()) {
+
+      <div class="state-container">
+
+        <div class="loading-spinner"></div>
+
+        <h2>Loading project...</h2>
+
+        <p>
+          Please wait while the project information is loaded.
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- Not Found -->
+    @if (!isLoading() && notFound()) {
+
+      <div class="state-container">
+
+        <div class="state-icon">
+          ?
+        </div>
+
+        <h1>Project Not Found</h1>
+
+        <p>
+          The project you're looking for doesn't exist or is no longer
+          available.
+        </p>
+
+        <a
+          routerLink="/projects"
+          class="btn btn-primary">
+
+          Back to Projects
+
+        </a>
+
+      </div>
+
+    }
+
+
+    <!-- API Error -->
+    @if (!isLoading() && !notFound() && errorMessage()) {
+
+      <div class="state-container">
+
+        <div class="state-icon error">
+          !
+        </div>
+
+        <h1>Something went wrong</h1>
+
+        <p>
+          {{ errorMessage() }}
+        </p>
+
+        <div class="state-actions">
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="loadProject()">
+
+            Try Again
+
+          </button>
+
+          <a
+            routerLink="/projects"
+            class="btn btn-secondary">
+
+            Back to Projects
+
+          </a>
+
+        </div>
+
+      </div>
+
+    }
+
+
+    <!-- Project -->
+    @if (!isLoading() && project(); as proj) {
+
+      <article class="project-detail">
+
+        <!-- Back -->
+        <a
+          routerLink="/projects"
+          class="back-link">
+
+          ← Back to Projects
+
+        </a>
+
+
+        <!-- Header -->
+        <header class="project-header">
+
+          <span class="eyebrow">
+            PROJECT
+          </span>
+
+          <h1>
+            {{ proj.title }}
+          </h1>
+          
+          @if (proj.startYear) {
+
+            <div class="project-year">
+              {{ proj.startYear }} -
+              {{ proj.endYear ?? 'Present' }}
+            </div>
+
+          }
+
+          @if (proj.technologies) {
+
+            <div class="technology-section">
+
+              <h3>Build with</h3>
+
+              <div class="technology-list">
+
+                @for (
+                  technology of proj.technologies.split(',');
+                  track technology
+                ) {
+
+                  <span>
+                    {{ technology.trim() }}
+                  </span>
+
+                }
+
+              </div>
+
+            </div>
+
+          }
+
+        </header>
+
+
+        <!-- Image -->
+        @if (proj.imageUrl) {
+
+          <div class="project-image-wrapper">
+
+            <img
+              [src]="getImageUrl(proj.imageUrl)"
+              [alt]="proj.title"
+              class="project-image">
+
+          </div>
+
+        }
+
+
+        <!-- Content -->
+        <div class="project-content">
+
+          <div class="project-description">
+
+            <h2>About this project</h2>
+
+            <p>
+              {{ proj.description }}
+            </p>
+
+          </div>
+
+          <!-- Challenges -->
+          @if (proj.description) {
+
+            <div class="project-section-block">
+
+              <h2>Challenges</h2>
+
+              <p>
+                {{ proj.description }}
+              </p>
+
+            </div>
+
+          }
+
+
+          <!-- Solutions -->
+          @if (proj.description) {
+
+            <div class="project-section-block">
+
+              <h2>Solutions</h2>
+
+              <p>
+                {{ proj.description }}
+              </p>
+
+            </div>
+
+          }
+
+
+          <!-- Links -->
+          <div class="project-actions">
+
+            @if (proj.projectUrl) {
+
+              <a
+                [href]="proj.projectUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary">
+
+                View Live Project
+                ↗
+
+              </a>
+
+            }
+
+            @if (proj.githubUrl) {
+
+              <a
+                [href]="proj.githubUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary">
+
+                View on GitHub
+                ↗
+
+              </a>
+
+            }
+
+          </div>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+</section>

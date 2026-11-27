@@ -1,0 +1,629 @@
+<div class="admin-settings">
+
+  <div class="page-header">
+    <div>
+      <h2>Profile Settings</h2>
+      <p>
+        Manage hero content, profile links, technical stack display, and footer details.
+      </p>
+    </div>
+
+    @if (!showCreateForm() && !showEditForm()) {
+      <button
+        type="button"
+        class="add-settings-button"
+        (click)="openCreateForm()">
+        + Add Profile Settings
+      </button>
+    }
+  </div>
+
+  @if (deleteErrorMessage()) {
+    <div class="form-error">
+      {{ deleteErrorMessage() }}
+    </div>
+  }
+
+  @if (activeErrorMessage()) {
+    <div class="form-error">
+      {{ activeErrorMessage() }}
+    </div>
+  }
+
+  <!-- ========================================
+       CREATE FORM
+  ======================================== -->
+  @if (showCreateForm()) {
+    <div class="settings-form-container">
+      <div class="settings-form-header">
+        <div>
+          <h3>Create Settings Profile</h3>
+          <p>Configure a new portfolio settings preset.</p>
+        </div>
+      </div>
+
+      @if (createErrorMessage()) {
+        <div class="form-error">
+          {{ createErrorMessage() }}
+        </div>
+      }
+
+      <div class="settings-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="eyebrowTitle">Eyebrow Title *</label>
+            <input
+              id="eyebrowTitle"
+              type="text"
+              [(ngModel)]="newSettings.eyebrowTitle"
+              placeholder="e.g. Full-Stack .NET & Angular Developer"
+              [class.input-error]="createValidationErrors.eyebrowTitle">
+            @if (createValidationErrors.eyebrowTitle) {
+              <div class="field-error">{{ createValidationErrors.eyebrowTitle }}</div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input
+              id="fullName"
+              type="text"
+              [(ngModel)]="newSettings.fullName"
+              placeholder="e.g. Ba Han"
+              [class.input-error]="createValidationErrors.fullName">
+            @if (createValidationErrors.fullName) {
+              <div class="field-error">{{ createValidationErrors.fullName }}</div>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="heroHeadline">Hero Headline *</label>
+          <input
+            id="heroHeadline"
+            type="text"
+            [(ngModel)]="newSettings.heroHeadline"
+            placeholder="Enter main hero headline"
+            [class.input-error]="createValidationErrors.heroHeadline">
+          @if (createValidationErrors.heroHeadline) {
+            <div class="field-error">{{ createValidationErrors.heroHeadline }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="heroDescription">Hero Description *</label>
+          <textarea
+            id="heroDescription"
+            rows="4"
+            [(ngModel)]="newSettings.heroDescription"
+            placeholder="Enter short bio / hero description"
+            [class.input-error]="createValidationErrors.heroDescription">
+          </textarea>
+          @if (createValidationErrors.heroDescription) {
+            <div class="field-error">{{ createValidationErrors.heroDescription }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="technicalDisplayList">Technical Display List</label>
+          <input
+            id="technicalDisplayList"
+            type="text"
+            [(ngModel)]="newSettings.technicalDisplayList"
+            placeholder="C#, ASP.NET Core, Angular, SQL Server">
+          <small class="field-hint">Comma-separated technologies displayed in the hero or skills bar.</small>
+        </div>
+
+        <!-- ========================================
+             Profile Image (Upload Only)
+        ======================================== -->
+        <div class="form-group">
+          <label>Profile Image</label>
+
+          <div class="image-upload-area">
+            <input
+              #createImageInput
+              id="createImageFile"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+              (change)="onCreateImageSelected($event)"
+              hidden>
+
+            <button
+              type="button"
+              class="image-upload-button"
+              (click)="createImageInput.click()">
+              Choose Image
+            </button>
+
+            @if (createImageFileName()) {
+              <div class="selected-image">
+                <span>{{ createImageFileName() }}</span>
+                <button
+                  type="button"
+                  class="clear-image-button"
+                  (click)="clearCreateImage()">
+                  Remove
+                </button>
+              </div>
+            }
+
+            @if (createImagePreview()) {
+              <div class="image-preview">
+                <img
+                  [src]="createImagePreview()"
+                  alt="Selected profile image preview">
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- ========================================
+             CV / Resume (PDF Upload Only)
+        ======================================== -->
+        <div class="form-group">
+          <label>CV / Resume (PDF)</label>
+
+          <div class="image-upload-area">
+            <input
+              #createCvInput
+              id="createCvFile"
+              type="file"
+              accept=".pdf,application/pdf"
+              (change)="onCreateCvSelected($event)"
+              hidden>
+
+            <button
+              type="button"
+              class="image-upload-button"
+              (click)="createCvInput.click()">
+              Choose PDF
+            </button>
+
+            @if (createCvFileName()) {
+              <div class="selected-image">
+                <span>{{ createCvFileName() }}</span>
+                <button
+                  type="button"
+                  class="clear-image-button"
+                  (click)="clearCreateCv()">
+                  Remove
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Contact Email *</label>
+            <input
+              id="email"
+              type="email"
+              [(ngModel)]="newSettings.email"
+              placeholder="you@example.com"
+              [class.input-error]="createValidationErrors.email">
+            @if (createValidationErrors.email) {
+              <div class="field-error">{{ createValidationErrors.email }}</div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="footerCopyrightText">Footer Copyright Text</label>
+            <input
+              id="footerCopyrightText"
+              type="text"
+              [(ngModel)]="newSettings.footerCopyrightText"
+              placeholder="© 2026 Ba Han. All rights reserved.">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="githubUrl">GitHub URL</label>
+            <input
+              id="githubUrl"
+              type="text"
+              [(ngModel)]="newSettings.githubUrl"
+              placeholder="https://github.com/username">
+          </div>
+
+          <div class="form-group">
+            <label for="linkedInUrl">LinkedIn URL</label>
+            <input
+              id="linkedInUrl"
+              type="text"
+              [(ngModel)]="newSettings.linkedInUrl"
+              placeholder="https://linkedin.com/in/username">
+          </div>
+        </div>
+
+        <div class="form-checkbox">
+          <input
+            id="isActive"
+            type="checkbox"
+            [(ngModel)]="newSettings.isActive">
+          <label for="isActive">
+            Set as active settings profile on the public website
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-button"
+            [disabled]="isCreating()"
+            (click)="cancelCreate()">
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="create-button"
+            [disabled]="isCreating()"
+            (click)="createSettings()">
+            @if (isCreating()) {
+              Saving...
+            } @else {
+              Create Settings
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ========================================
+       EDIT FORM
+  ======================================== -->
+  @if (showEditForm()) {
+    <div class="settings-form-container">
+      <div class="settings-form-header">
+        <div>
+          <h3>Edit Settings Profile</h3>
+          <p>Update the portfolio settings information.</p>
+        </div>
+      </div>
+
+      @if (editErrorMessage()) {
+        <div class="form-error">
+          {{ editErrorMessage() }}
+        </div>
+      }
+
+      <div class="settings-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editEyebrowTitle">Eyebrow Title *</label>
+            <input
+              id="editEyebrowTitle"
+              type="text"
+              [(ngModel)]="editSettings.eyebrowTitle"
+              placeholder="e.g. Full-Stack .NET & Angular Developer"
+              [class.input-error]="editValidationErrors.eyebrowTitle">
+            @if (editValidationErrors.eyebrowTitle) {
+              <div class="field-error">{{ editValidationErrors.eyebrowTitle }}</div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="editFullName">Full Name *</label>
+            <input
+              id="editFullName"
+              type="text"
+              [(ngModel)]="editSettings.fullName"
+              placeholder="e.g. Ba Han"
+              [class.input-error]="editValidationErrors.fullName">
+            @if (editValidationErrors.fullName) {
+              <div class="field-error">{{ editValidationErrors.fullName }}</div>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editHeroHeadline">Hero Headline *</label>
+          <input
+            id="editHeroHeadline"
+            type="text"
+            [(ngModel)]="editSettings.heroHeadline"
+            placeholder="Enter main hero headline"
+            [class.input-error]="editValidationErrors.heroHeadline">
+          @if (editValidationErrors.heroHeadline) {
+            <div class="field-error">{{ editValidationErrors.heroHeadline }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="editHeroDescription">Hero Description *</label>
+          <textarea
+            id="editHeroDescription"
+            rows="4"
+            [(ngModel)]="editSettings.heroDescription"
+            placeholder="Enter short bio / hero description"
+            [class.input-error]="editValidationErrors.heroDescription">
+          </textarea>
+          @if (editValidationErrors.heroDescription) {
+            <div class="field-error">{{ editValidationErrors.heroDescription }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="editTechnicalDisplayList">Technical Display List</label>
+          <input
+            id="editTechnicalDisplayList"
+            type="text"
+            [(ngModel)]="editSettings.technicalDisplayList"
+            placeholder="C#, ASP.NET Core, Angular, SQL Server">
+          <small class="field-hint">Comma-separated technologies displayed in the hero or skills bar.</small>
+        </div>
+
+        <!-- ========================================
+             Profile Image (Upload Only)
+        ======================================== -->
+        <div class="form-group">
+          <label>Profile Image</label>
+
+          <div class="image-upload-area">
+            <input
+              #editImageInput
+              id="editImageFile"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+              (change)="onEditImageSelected($event)"
+              hidden>
+
+            <button
+              type="button"
+              class="image-upload-button"
+              (click)="editImageInput.click()">
+              Choose Image
+            </button>
+
+            @if (editImageFileName()) {
+              <div class="selected-image">
+                <span>{{ editImageFileName() }}</span>
+                <button
+                  type="button"
+                  class="clear-image-button"
+                  (click)="clearEditImage()">
+                  Remove
+                </button>
+              </div>
+            }
+
+            @if (editImagePreview()) {
+              <div class="image-preview">
+                <img
+                  [src]="editImagePreview()"
+                  alt="Profile image preview">
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- ========================================
+             CV / Resume (PDF Upload Only)
+        ======================================== -->
+        <div class="form-group">
+          <label>CV / Resume (PDF)</label>
+
+          <div class="image-upload-area">
+            <input
+              #editCvInput
+              id="editCvFile"
+              type="file"
+              accept=".pdf,application/pdf"
+              (change)="onEditCvSelected($event)"
+              hidden>
+
+            <button
+              type="button"
+              class="image-upload-button"
+              (click)="editCvInput.click()">
+              Choose PDF
+            </button>
+
+            @if (editCvFileName()) {
+              <div class="selected-image">
+                <span>{{ editCvFileName() }}</span>
+                <button
+                  type="button"
+                  class="clear-image-button"
+                  (click)="clearEditCv()">
+                  Remove
+                </button>
+              </div>
+            } @else if (editSettings.cvUrl) {
+              <a
+                class="field-hint"
+                [href]="getFileUrl(editSettings.cvUrl)"
+                target="_blank"
+                rel="noopener noreferrer">
+                View current CV ↗
+              </a>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editEmail">Contact Email *</label>
+            <input
+              id="editEmail"
+              type="email"
+              [(ngModel)]="editSettings.email"
+              placeholder="you@example.com"
+              [class.input-error]="editValidationErrors.email">
+            @if (editValidationErrors.email) {
+              <div class="field-error">{{ editValidationErrors.email }}</div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="editFooterCopyrightText">Footer Copyright Text</label>
+            <input
+              id="editFooterCopyrightText"
+              type="text"
+              [(ngModel)]="editSettings.footerCopyrightText"
+              placeholder="© 2026 Ba Han. All rights reserved.">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editGithubUrl">GitHub URL</label>
+            <input
+              id="editGithubUrl"
+              type="text"
+              [(ngModel)]="editSettings.githubUrl"
+              placeholder="https://github.com/username">
+          </div>
+
+          <div class="form-group">
+            <label for="editLinkedInUrl">LinkedIn URL</label>
+            <input
+              id="editLinkedInUrl"
+              type="text"
+              [(ngModel)]="editSettings.linkedInUrl"
+              placeholder="https://linkedin.com/in/username">
+          </div>
+        </div>
+
+        <div class="form-checkbox">
+          <input
+            id="editIsActive"
+            type="checkbox"
+            [(ngModel)]="editSettings.isActive">
+          <label for="editIsActive">
+            Set as active settings profile on the public website
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-button"
+            [disabled]="isEditing()"
+            (click)="cancelEdit()">
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="create-button"
+            [disabled]="isEditing()"
+            (click)="updateSettings()">
+            @if (isEditing()) {
+              Updating...
+            } @else {
+              Update Settings
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ========================================
+       STATES & SETTINGS TABLE
+  ======================================== -->
+  @if (isLoading()) {
+    <div class="loading-state">
+      Loading settings...
+    </div>
+  }
+
+  @if (!isLoading() && errorMessage()) {
+    <div class="error-state">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!isLoading() && !errorMessage()) {
+    @if (settingsList().length === 0) {
+      <div class="empty-state">
+        No settings profiles found. Click "+ Add Profile Settings" to create one.
+      </div>
+    } @else {
+      <div class="settings-table-container">
+        <table class="settings-table">
+          <thead>
+            <tr>
+              <th>Full Name</th>
+              <th>Hero Headline</th>
+              <th>Email</th>
+              <th>Updated</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (item of settingsList(); track item.id) {
+              <tr>
+                <td>
+                  <strong>{{ item.fullName }}</strong>
+                  <div class="sub-text">{{ item.eyebrowTitle }}</div>
+                </td>
+
+                <td>{{ item.heroHeadline }}</td>
+
+                <td>{{ item.email }}</td>
+
+                <td>{{ item.updatedAt | date:'mediumDate' }}</td>
+
+                <td>
+                  <div class="visibility-control">
+                    @if (item.isActive) {
+                      <span class="status visible">Active</span>
+                    } @else {
+                      <span class="status hidden">Inactive</span>
+                    }
+
+                    <button
+                      type="button"
+                      class="visibility-button"
+                      [disabled]="activeLoadingId() === item.id"
+                      (click)="toggleActive(item)">
+                      @if (activeLoadingId() === item.id) {
+                        Updating...
+                      } @else if (item.isActive) {
+                        Deactivate
+                      } @else {
+                        Activate
+                      }
+                    </button>
+                  </div>
+                </td>
+
+                <td>
+                  <div class="settings-actions">
+                    <button
+                      type="button"
+                      class="action-button"
+                      (click)="openEditForm(item)">
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      class="action-button delete-button"
+                      [disabled]="deletingSettingsId() === item.id"
+                      (click)="deleteSettings(item)">
+                      @if (deletingSettingsId() === item.id) {
+                        Deleting...
+                      } @else {
+                        Delete
+                      }
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+
+</div>

@@ -1,0 +1,367 @@
+<div class="admin-skills">
+
+  <div class="page-header">
+    <div>
+      <h2>Skills</h2>
+      <p>
+        Manage the skill categories displayed on your portfolio website.
+      </p>
+    </div>
+
+    @if (!showCreateForm() && !showEditForm()) {
+      <button
+        type="button"
+        class="add-skill-button"
+        (click)="openCreateForm()">
+        + Add Skill Category
+      </button>
+    }
+  </div>
+
+  @if (deleteErrorMessage()) {
+    <div class="form-error">
+      {{ deleteErrorMessage() }}
+    </div>
+  }
+
+  @if (visibilityErrorMessage()) {
+    <div class="form-error">
+      {{ visibilityErrorMessage() }}
+    </div>
+  }
+
+  <!-- ========================================
+       CREATE SKILL FORM
+  ======================================== -->
+  @if (showCreateForm()) {
+    <div class="skill-form-container">
+
+      <div class="skill-form-header">
+        <div>
+          <h3>Create Skill Category</h3>
+          <p>
+            Add a new skill card to your portfolio homepage.
+          </p>
+        </div>
+      </div>
+
+      @if (createErrorMessage()) {
+        <div class="form-error">
+          {{ createErrorMessage() }}
+        </div>
+      }
+
+      <div class="skill-form">
+
+        <div class="form-group">
+          <label for="category">
+            Category
+          </label>
+          <input
+            id="category"
+            type="text"
+            [(ngModel)]="newSkill.category"
+            placeholder="e.g., Backend, Frontend, Database, Tools"
+            [class.input-error]="createValidationErrors.category">
+
+          @if (createValidationErrors.category) {
+            <div class="field-error">
+              {{ createValidationErrors.category }}
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="technologies">
+            Technologies
+          </label>
+          <textarea
+            id="technologies"
+            rows="3"
+            [(ngModel)]="newSkill.technologies"
+            placeholder="e.g., ASP.NET Core, C#, Entity Framework Core"
+            [class.input-error]="createValidationErrors.technologies">
+          </textarea>
+
+          @if (createValidationErrors.technologies) {
+            <div class="field-error">
+              {{ createValidationErrors.technologies }}
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="displayOrder">
+            Display Order
+          </label>
+          <input
+            id="displayOrder"
+            type="number"
+            [(ngModel)]="newSkill.displayOrder"
+            [class.input-error]="createValidationErrors.displayOrder">
+
+          @if (createValidationErrors.displayOrder) {
+            <div class="field-error">
+              {{ createValidationErrors.displayOrder }}
+            </div>
+          }
+        </div>
+
+        <div class="form-checkbox">
+          <input
+            id="isActive"
+            type="checkbox"
+            [(ngModel)]="newSkill.isActive">
+          <label for="isActive">
+            Show this skill category on the website
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-button"
+            [disabled]="isCreating()"
+            (click)="cancelCreate()">
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="create-button"
+            [disabled]="isCreating()"
+            (click)="createSkill()">
+            @if (isCreating()) {
+              Creating...
+            } @else {
+              Create Skill
+            }
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+  <!-- ========================================
+       EDIT SKILL FORM
+  ======================================== -->
+  @if (showEditForm()) {
+    <div class="skill-form-container">
+
+      <div class="skill-form-header">
+        <div>
+          <h3>Edit Skill Category</h3>
+          <p>
+            Update the skill category information.
+          </p>
+        </div>
+      </div>
+
+      @if (editErrorMessage()) {
+        <div class="form-error">
+          {{ editErrorMessage() }}
+        </div>
+      }
+
+      <div class="skill-form">
+
+        <div class="form-group">
+          <label for="editCategory">
+            Category
+          </label>
+          <input
+            id="editCategory"
+            type="text"
+            [(ngModel)]="editSkill.category"
+            placeholder="e.g., Backend, Frontend, Database, Tools"
+            [class.input-error]="editValidationErrors.category">
+
+          @if (editValidationErrors.category) {
+            <div class="field-error">
+              {{ editValidationErrors.category }}
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="editTechnologies">
+            Technologies
+          </label>
+          <textarea
+            id="editTechnologies"
+            rows="3"
+            [(ngModel)]="editSkill.technologies"
+            placeholder="e.g., ASP.NET Core, C#, Entity Framework Core"
+            [class.input-error]="editValidationErrors.technologies">
+          </textarea>
+
+          @if (editValidationErrors.technologies) {
+            <div class="field-error">
+              {{ editValidationErrors.technologies }}
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="editDisplayOrder">
+            Display Order
+          </label>
+          <input
+            id="editDisplayOrder"
+            type="number"
+            [(ngModel)]="editSkill.displayOrder"
+            [class.input-error]="editValidationErrors.displayOrder">
+
+          @if (editValidationErrors.displayOrder) {
+            <div class="field-error">
+              {{ editValidationErrors.displayOrder }}
+            </div>
+          }
+        </div>
+
+        <div class="form-checkbox">
+          <input
+            id="editIsActive"
+            type="checkbox"
+            [(ngModel)]="editSkill.isActive">
+          <label for="editIsActive">
+            Show this skill category on the website
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-button"
+            [disabled]="isEditing()"
+            (click)="cancelEdit()">
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="create-button"
+            [disabled]="isEditing()"
+            (click)="updateSkill()">
+            @if (isEditing()) {
+              Updating...
+            } @else {
+              Update Skill
+            }
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+  <!-- ========================================
+       STATES & SKILLS TABLE
+  ======================================== -->
+  @if (isLoading()) {
+    <div class="loading-state">
+      Loading skills...
+    </div>
+  }
+
+  @if (!isLoading() && errorMessage()) {
+    <div class="error-state">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!isLoading() && !errorMessage()) {
+
+    @if (skills().length === 0) {
+      <div class="empty-state">
+        No skill categories found. Click "+ Add Skill Category" to create one.
+      </div>
+    } @else {
+
+      <div class="skills-table-container">
+        <table class="skills-table">
+
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Technologies</th>
+              <th>Display Order</th>
+              <th>Display Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (skill of skills(); track skill.id) {
+              <tr>
+                <td>
+                  <strong>{{ skill.category }}</strong>
+                </td>
+
+                <td>
+                  {{ skill.technologies }}
+                </td>
+
+                <td>
+                  {{ skill.displayOrder }}
+                </td>
+
+                <td>
+                  <div class="visibility-control">
+                    @if (skill.isActive) {
+                      <span class="status visible">Visible</span>
+                    } @else {
+                      <span class="status hidden">Hidden</span>
+                    }
+
+                    <button
+                      type="button"
+                      class="visibility-button"
+                      [disabled]="visibilityLoadingId() === skill.id"
+                      (click)="toggleVisibility(skill)">
+                      @if (visibilityLoadingId() === skill.id) {
+                        Updating...
+                      } @else if (skill.isActive) {
+                        Hide
+                      } @else {
+                        Show
+                      }
+                    </button>
+                  </div>
+                </td>
+
+                <td>
+                  <div class="skill-actions">
+                    <button
+                      type="button"
+                      class="action-button"
+                      (click)="openEditForm(skill)">
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      class="action-button delete-button"
+                      [disabled]="deletingSkillId() === skill.id"
+                      (click)="deleteSkill(skill)">
+                      @if (deletingSkillId() === skill.id) {
+                        Deleting...
+                      } @else {
+                        Delete
+                      }
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+
+        </table>
+      </div>
+
+    }
+
+  }
+
+</div>

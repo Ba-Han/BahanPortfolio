@@ -1,0 +1,274 @@
+<section class="messages-page">
+
+  <div class="page-header">
+
+    <div>
+
+      <h2>
+        Contact Messages
+      </h2>
+
+      <p>
+        Messages submitted through your portfolio contact form.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- Loading -->
+  @if (isLoading()) {
+
+    <div class="state-message">
+
+      <div class="loading-spinner"></div>
+
+      <p>
+        Loading messages...
+      </p>
+
+    </div>
+
+  }
+
+
+  <!-- Error -->
+  @else if (errorMessage()) {
+
+    <div class="error-state">
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+
+  <!-- Messages -->
+  @else {
+
+    <!-- Search / Filter -->
+    <div class="message-toolbar">
+
+      <!-- Search -->
+      <div class="search-box">
+
+        <label
+          for="message-search"
+          class="sr-only">
+
+          Search
+
+        </label>
+
+        <input
+          id="message-search"
+          type="search"
+          placeholder="Search by name, email or subject..."
+          [value]="searchTerm()"
+          (input)="searchTerm.set($any($event.target).value)">
+
+        @if (searchTerm()) {
+
+          <!-- <button
+            type="button"
+            class="clear-search"
+            aria-label="Clear search"
+            (click)="clearSearch()">
+
+            ×
+
+          </button> -->
+
+        }
+
+      </div>
+
+
+      <!-- Filter -->
+      <div class="message-filters">
+
+        <button
+          type="button"
+          [class.active]="selectedFilter() === 'all'"
+          (click)="setFilter('all')">
+
+          All
+
+        </button>
+
+        <button
+          type="button"
+          [class.active]="selectedFilter() === 'unread'"
+          (click)="setFilter('unread')">
+
+          Unread
+
+        </button>
+
+        <button
+          type="button"
+          [class.active]="selectedFilter() === 'read'"
+          (click)="setFilter('read')">
+
+          Read
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- Filtered empty state -->
+    @if (filteredMessages().length === 0) {
+
+      <div class="state-message">
+
+        <div class="state-icon">
+          —
+        </div>
+
+        @if (searchTerm() || selectedFilter() !== 'all') {
+
+          <h3>
+            No matching messages
+          </h3>
+
+          <p>
+            Try changing your search or filter.
+          </p>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="clearSearch(); setFilter('all')">
+
+            Clear Search & Filter
+
+          </button>
+
+        } @else {
+
+          <h3>
+            No messages yet
+          </h3>
+
+          <p>
+            Messages submitted through the contact form
+            will appear here.
+          </p>
+
+        }
+
+      </div>
+
+    }
+
+
+    <!-- Messages -->
+    @else {
+
+      <div class="messages-list">
+
+        @for (
+          message of filteredMessages();
+          track message.id
+        ) {
+
+          <article
+            class="message-card"
+            [class.unread]="!message.isRead"
+            [routerLink]="['/admin/messages', message.id]">
+
+            <div class="message-header">
+
+              <div class="message-sender">
+
+                @if (!message.isRead) {
+
+                  <span
+                    class="unread-dot"
+                    aria-label="Unread message">
+                  </span>
+
+                }
+
+                <div>
+
+                  <h3>
+                    {{ message.subject }}
+                  </h3>
+
+                  <div class="sender-info">
+                    <p class="sender-name">
+                      <span class="label-prefix">From:</span> {{ message.name }}
+                    </p>
+
+                    @if (message.phone) {
+                      <span class="sender-phone">
+                        <a [href]="'tel:' + message.phone" (click)="$event.stopPropagation()">
+                          <span class="label-prefix">Phone:</span> {{ message.phone }}
+                        </a>
+                      </span>
+                    }
+                </div>
+
+                </div>
+
+              </div>
+
+              <time>
+                {{ message.createdAt | date:'MMM d, y, h:mm a' }}
+              </time>
+
+            </div>
+
+
+            <div class="message-meta">
+              <span class="label-prefix">Email:</span>
+              <a
+                [href]="'mailto:' + message.email"
+                (click)="$event.stopPropagation()">
+                {{ message.email }}
+              </a>
+            </div>
+
+
+            <div class="message-body">
+
+              <p>
+                {{ message.message }}
+              </p>
+
+            </div>
+
+
+            <div class="message-footer">
+
+              @if (message.isRead) {
+
+                <span class="read-status">
+                  Read
+                </span>
+
+              } @else {
+
+                <span class="unread-status">
+                  Unread
+                </span>
+
+              }
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</section>

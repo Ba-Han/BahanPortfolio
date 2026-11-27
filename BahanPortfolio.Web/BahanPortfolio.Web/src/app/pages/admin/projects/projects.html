@@ -1,0 +1,914 @@
+<div class="admin-projects">
+
+  <div class="page-header">
+
+    <div>
+      <h2>Projects</h2>
+      <p>
+        Manage the projects displayed on your portfolio website.
+      </p>
+    </div>
+
+    @if (!showCreateForm() && !showEditForm()) {
+      <button
+        type="button"
+        class="add-project-button"
+        (click)="openCreateForm()">
+        + Add Project
+      </button>
+    }
+
+  </div>
+
+  @if (deleteErrorMessage()) {
+
+    <div class="form-error">
+      {{ deleteErrorMessage() }}
+    </div>
+
+  }
+
+  @if (visibilityErrorMessage()) {
+
+    <div class="form-error">
+      {{ visibilityErrorMessage() }}
+    </div>
+
+  }
+
+  @if (showCreateForm()) {
+
+    <div class="project-form-container">
+
+      <div class="project-form-header">
+
+        <div>
+          <h3>Create Project</h3>
+
+          <p>
+            Add a new project to your portfolio.
+          </p>
+        </div>
+
+      </div>
+
+      @if (createErrorMessage()) {
+
+        <div class="form-error">
+          {{ createErrorMessage() }}
+        </div>
+
+      }
+
+      <div class="project-form">
+
+        <div class="form-group">
+
+          <label for="title">
+            Title *
+          </label>
+
+          <input
+            id="title"
+            type="text"
+            [(ngModel)]="newProject.title"
+            placeholder="Enter project title"
+            [class.input-error]="createValidationErrors.title">
+
+            @if (createValidationErrors.title) {
+
+              <div class="field-error">
+                {{ createValidationErrors.title }}
+              </div>
+
+            }
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="description">
+            Description *
+          </label>
+
+          <textarea
+            id="description"
+            rows="5"
+            [(ngModel)]="newProject.description"
+            placeholder="Enter project description"
+            [class.input-error]="createValidationErrors.description">
+          </textarea>
+
+          @if (createValidationErrors.description) {
+
+            <div class="field-error">
+              {{ createValidationErrors.description }}
+            </div>
+
+          }
+
+        </div>
+
+        <!-- ========================================
+            Project Image
+        ======================================== -->
+
+        <div class="form-group">
+
+          <label>
+            Project Image
+          </label>
+
+          <div class="image-source-options">
+
+            <label class="image-source-option">
+
+              <input
+                type="radio"
+                name="createImageSource"
+                [checked]="createImageSource() === 'url'"
+                (change)="setCreateImageSource('url')">
+
+              <span>
+                Image URL
+              </span>
+
+            </label>
+
+
+            <label class="image-source-option">
+
+              <input
+                type="radio"
+                name="createImageSource"
+                [checked]="createImageSource() === 'upload'"
+                (change)="setCreateImageSource('upload')">
+
+              <span>
+                Upload Image
+              </span>
+
+            </label>
+
+          </div>
+
+
+          @if (createImageSource() === 'url') {
+
+            <input
+              id="imageUrl"
+              type="text"
+              [(ngModel)]="newProject.imageUrl"
+              placeholder="https://example.com/image.jpg">
+
+          }
+
+
+          @if (createImageSource() === 'upload') {
+
+            <div class="image-upload-area">
+
+              <input
+                #createImageInput
+                id="createImageFile"
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                (change)="onCreateImageSelected($event)"
+                hidden>
+
+              <button
+                type="button"
+                class="image-upload-button"
+                (click)="createImageInput.click()">
+
+                Choose Image
+
+              </button>
+
+
+              @if (createImageFileName()) {
+
+                <div class="selected-image">
+
+                  <span>
+                    {{ createImageFileName() }}
+                  </span>
+
+                  <button
+                    type="button"
+                    class="clear-image-button"
+                    (click)="clearCreateImage()">
+
+                    Remove
+
+                  </button>
+
+                </div>
+
+              }
+
+
+              @if (createImagePreview()) {
+
+                <div class="image-preview">
+
+                  <img
+                    [src]="createImagePreview()"
+                    alt="Selected project image preview">
+
+                </div>
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="projectUrl">
+            Project URL
+          </label>
+
+          <input
+            id="projectUrl"
+            type="text"
+            [(ngModel)]="newProject.projectUrl"
+            placeholder="https://example.com">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="githubUrl">
+            GitHub URL
+          </label>
+
+          <input
+            id="githubUrl"
+            type="text"
+            [(ngModel)]="newProject.githubUrl"
+            placeholder="https://github.com/...">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="technologies">
+            Technologies
+          </label>
+
+          <input
+            id="technologies"
+            type="text"
+            [(ngModel)]="newProject.technologies"
+            placeholder="Angular, ASP.NET Core, SQL Server">
+
+        </div>
+
+        <div class="form-group">
+
+          <label>
+            Project Year
+          </label>
+
+          <div class="year-range">
+
+            <div class="year-field">
+
+              <label for="startYear">
+                Start Year
+              </label>
+
+              <input
+                id="startYear"
+                type="number"
+                [(ngModel)]="newProject.startYear"
+                placeholder="2020"
+                min="1900"
+                max="2100">
+
+            </div>
+
+            <div class="year-separator">
+              -
+            </div>
+
+            <div class="year-field">
+
+              <label for="endYear">
+                End Year
+              </label>
+
+              <input
+                id="endYear"
+                type="number"
+                [(ngModel)]="newProject.endYear"
+                placeholder="2021"
+                min="1900"
+                max="2100">
+
+            </div>
+
+          </div>
+
+          <small class="field-hint">
+            Leave End Year empty if the project is ongoing.
+          </small>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="displayOrder">
+            Display Order
+          </label>
+
+          <input
+            id="displayOrder"
+            type="number"
+            [(ngModel)]="newProject.displayOrder"
+            [class.input-error]="createValidationErrors.displayOrder">
+
+            @if (createValidationErrors.displayOrder) {
+
+              <div class="field-error">
+                {{ createValidationErrors.displayOrder }}
+              </div>
+
+            }
+
+        </div>
+
+
+        <div class="form-checkbox">
+
+          <input
+            id="isVisible"
+            type="checkbox"
+            [(ngModel)]="newProject.isVisible">
+
+          <label for="isVisible">
+            Show this project on the website
+          </label>
+
+        </div>
+
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            [disabled]="isCreating()"
+            (click)="cancelCreate()">
+
+            Cancel
+
+          </button>
+
+
+          <button
+            type="button"
+            class="create-button"
+            [disabled]="isCreating()"
+            (click)="createProject()">
+
+            @if (isCreating()) {
+              Creating...
+            } @else {
+              Create Project
+            }
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+  @if (showEditForm()) {
+
+    <div class="project-form-container">
+
+      <div class="project-form-header">
+
+        <div>
+          <h3>Edit Project</h3>
+
+          <p>
+            Update the project information.
+          </p>
+        </div>
+
+      </div>
+
+      @if (editErrorMessage()) {
+
+        <div class="form-error">
+          {{ editErrorMessage() }}
+        </div>
+
+      }
+
+      <div class="project-form">
+
+        <div class="form-group">
+
+          <label for="editTitle">
+            Title
+          </label>
+
+          <input
+            id="editTitle"
+            type="text"
+            [(ngModel)]="editProject.title"
+            placeholder="Enter project title"
+            [class.input-error]="editValidationErrors.title">
+
+            @if (editValidationErrors.title) {
+
+              <div class="field-error">
+                {{ editValidationErrors.title }}
+              </div>
+
+            }
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="editDescription">
+            Description
+          </label>
+
+          <textarea
+            id="editDescription"
+            rows="5"
+            [(ngModel)]="editProject.description"
+            placeholder="Enter project description"
+            [class.input-error]="editValidationErrors.description">
+          </textarea>
+
+            @if (editValidationErrors.description) {
+
+              <div class="field-error">
+                {{ editValidationErrors.description }}
+              </div>
+
+            }
+
+        </div>
+
+
+        <!-- ========================================
+            Project Image
+        ======================================== -->
+
+        <div class="form-group">
+
+          <label>
+            Project Image
+          </label>
+
+          <div class="image-source-options">
+
+            <label class="image-source-option">
+
+              <input
+                type="radio"
+                name="editImageSource"
+                [checked]="editImageSource() === 'url'"
+                (change)="setEditImageSource('url')">
+
+              <span>
+                Image URL
+              </span>
+
+            </label>
+
+
+            <label class="image-source-option">
+
+              <input
+                type="radio"
+                name="editImageSource"
+                [checked]="editImageSource() === 'upload'"
+                (change)="setEditImageSource('upload')">
+
+              <span>
+                Upload Image
+              </span>
+
+            </label>
+
+          </div>
+
+
+          @if (editImageSource() === 'url') {
+
+            <input
+              id="editImageUrl"
+              type="text"
+              [(ngModel)]="editProject.imageUrl"
+              placeholder="https://example.com/image.jpg">
+
+          }
+
+
+          @if (editImageSource() === 'upload') {
+
+            <div class="image-upload-area">
+
+              <input
+                #editImageInput
+                id="editImageFile"
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                (change)="onEditImageSelected($event)"
+                hidden>
+
+              <button
+                type="button"
+                class="image-upload-button"
+                (click)="editImageInput.click()">
+
+                Choose Image
+
+              </button>
+
+
+              @if (editImageFileName()) {
+
+                <div class="selected-image">
+
+                  <span>
+                    {{ editImageFileName() }}
+                  </span>
+
+                  <button
+                    type="button"
+                    class="clear-image-button"
+                    (click)="clearEditImage()">
+
+                    Remove
+
+                  </button>
+
+                </div>
+
+              }
+
+
+              @if (editImagePreview()) {
+
+                <div class="image-preview">
+
+                  <img
+                    [src]="editImagePreview()"
+                    alt="Project image preview">
+
+                </div>
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="editProjectUrl">
+            Project URL
+          </label>
+
+          <input
+            id="editProjectUrl"
+            type="text"
+            [(ngModel)]="editProject.projectUrl"
+            placeholder="https://example.com">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="editGithubUrl">
+            GitHub URL
+          </label>
+
+          <input
+            id="editGithubUrl"
+            type="text"
+            [(ngModel)]="editProject.githubUrl"
+            placeholder="https://github.com/...">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="editTechnologies">
+            Technologies
+          </label>
+
+          <input
+            id="editTechnologies"
+            type="text"
+            [(ngModel)]="editProject.technologies"
+            placeholder="Angular, ASP.NET Core, SQL Server">
+
+        </div>
+        
+        <div class="form-group">
+
+          <label>
+            Project Year
+          </label>
+
+          <div class="year-range">
+
+            <div class="year-field">
+
+              <label for="editStartYear">
+                Start Year
+              </label>
+
+              <input
+                id="editStartYear"
+                type="number"
+                [(ngModel)]="editProject.startYear"
+                placeholder="2020"
+                min="1900"
+                max="2100">
+
+            </div>
+
+            <div class="year-separator">
+              -
+            </div>
+
+            <div class="year-field">
+
+              <label for="editEndYear">
+                End Year
+              </label>
+
+              <input
+                id="editEndYear"
+                type="number"
+                [(ngModel)]="editProject.endYear"
+                placeholder="2021"
+                min="1900"
+                max="2100">
+
+            </div>
+
+          </div>
+
+          <small class="field-hint">
+            Leave End Year empty if the project is ongoing.
+          </small>
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="editDisplayOrder">
+            Display Order
+          </label>
+
+          <input
+            id="editDisplayOrder"
+            type="number"
+            [(ngModel)]="editProject.displayOrder"
+            [class.input-error]="editValidationErrors.displayOrder">
+
+            @if (editValidationErrors.displayOrder) {
+
+              <div class="field-error">
+                {{ editValidationErrors.displayOrder }}
+              </div>
+
+            }
+
+        </div>
+
+
+        <div class="form-checkbox">
+
+          <input
+            id="editIsVisible"
+            type="checkbox"
+            [(ngModel)]="editProject.isVisible">
+
+          <label for="editIsVisible">
+            Show this project on the website
+          </label>
+
+        </div>
+
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            [disabled]="isEditing()"
+            (click)="cancelEdit()">
+
+            Cancel
+
+          </button>
+
+
+          <button
+            type="button"
+            class="create-button"
+            [disabled]="isEditing()"
+            (click)="updateProject()">
+
+            @if (isEditing()) {
+              Updating...
+            } @else {
+              Update Project
+            }
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+  @if (isLoading()) {
+
+    <div class="loading-state">
+      Loading projects...
+    </div>
+
+  }
+
+  @if (!isLoading() && errorMessage()) {
+
+    <div class="error-state">
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+  @if (!isLoading() && !errorMessage()) {
+
+    @if (projects().length === 0) {
+
+      <div class="empty-state">
+        No projects found.
+      </div>
+
+    } @else {
+
+      <div class="projects-table-container">
+
+        <table class="projects-table">
+
+          <thead>
+
+            <tr>
+              <th>Title</th>
+              <th>Technologies</th>
+              <th>Display Order</th>
+              <th>Display Status</th>
+              <th>Actions</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (project of projects(); track project.id) {
+
+              <tr>
+
+                <td>
+                  <strong>
+                    {{ project.title }}
+                  </strong>
+                </td>
+
+                <td>
+                  {{ project.technologies || '-' }}
+                </td>
+
+                <td>
+                  {{ project.displayOrder }}
+                </td>
+
+                <td>
+
+                    <div class="visibility-control">
+
+                      @if (project.isVisible) {
+
+                        <span class="status visible">
+                          Active
+                        </span>
+
+                      } @else {
+
+                        <span class="status hidden">
+                          Inactive
+                        </span>
+
+                      }
+
+                      <button
+                        type="button"
+                        class="visibility-button"
+                        [disabled]="visibilityLoadingId() === project.id"
+                        (click)="toggleVisibility(project)">
+
+                        @if (visibilityLoadingId() === project.id) {
+
+                          Updating...
+
+                        } @else if (project.isVisible) {
+
+                          Deactivate
+
+                        } @else {
+
+                          Activate
+
+                        }
+
+                      </button>
+
+                    </div>
+
+                  </td>
+
+                <td>
+
+                  <div class="project-actions">
+
+                    <button
+                      type="button"
+                      class="action-button"
+                      (click)="openEditForm(project)">
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      class="action-button delete-button"
+                      [disabled]="deletingProjectId() === project.id"
+                      (click)="deleteProject(project)">
+
+                      @if (deletingProjectId() === project.id) {
+
+                        Deleting...
+
+                      } @else {
+
+                        Delete
+
+                      }
+
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+  }
+
+</div>

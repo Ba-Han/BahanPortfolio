@@ -1,0 +1,476 @@
+/* ========================================
+   Project Detail Page
+======================================== */
+
+.project-detail-page {
+  padding: 70px 0 100px;
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+
+/* ========================================
+   Container
+======================================== */
+
+.container {
+  width: min(1120px, 92%);
+
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   State
+======================================== */
+
+.state-container {
+  min-height: 500px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.state-container h1,
+.state-container h2 {
+  margin: 18px 0 10px;
+
+  font-size: 32px;
+
+  color: var(--color-text-primary);
+
+  transition: color 0.25s ease;
+}
+
+.state-container p {
+  max-width: 550px;
+
+  margin: 0 0 28px;
+
+  color: var(--color-text-secondary);
+
+  line-height: 1.7;
+
+  transition: color 0.25s ease;
+}
+
+.state-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  border-radius: 50%;
+
+  background: var(--color-bg-secondary);
+
+  color: var(--color-text-secondary);
+
+  font-size: 28px;
+  font-weight: 700;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+
+/* Error state */
+
+.state-icon.error {
+  background: var(--color-bg-secondary);
+
+  color: var(--color-error);
+}
+
+
+/* ========================================
+   Loading
+======================================== */
+
+.loading-spinner {
+  width: 42px;
+  height: 42px;
+
+  border: 4px solid var(--color-border);
+
+  border-top-color: var(--color-accent);
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* ========================================
+   State Actions
+======================================== */
+
+.state-actions {
+  display: flex;
+
+  gap: 12px;
+}
+
+
+/* ========================================
+   Back Link
+======================================== */
+
+.back-link {
+  display: inline-block;
+
+  margin-bottom: 45px;
+
+  color: var(--color-link);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--color-link-hover);
+
+  transform: translateX(-3px);
+}
+
+
+/* ========================================
+   Project Header
+======================================== */
+
+.project-header {
+  max-width: 850px;
+
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 12px;
+
+  color: var(--color-link);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  transition: color 0.25s ease;
+}
+
+.project-header h1 {
+  margin: 0;
+
+  font-size: clamp(40px, 6vw, 64px);
+
+  line-height: 1.1;
+
+  letter-spacing: -0.04em;
+
+  color: var(--color-text-primary);
+
+  transition: color 0.25s ease;
+}
+
+
+/* ========================================
+   Technologies
+======================================== */
+
+.technology-section {
+  margin-top: 25px;
+}
+
+.technology-section h3 {
+  margin: 0 0 12px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  color: var(--color-text-primary);
+
+  transition: color 0.25s ease;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.technology-list span {
+  padding: 8px 14px;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 999px;
+
+  background: var(--color-bg-secondary);
+
+  color: var(--color-text-secondary);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+
+/* ========================================
+   Project Image
+======================================== */
+.project-image-wrapper {
+  width: 100%;
+
+  margin-bottom: 55px;
+  padding: 6px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--color-border-strong);
+
+  border-radius: 18px;
+
+  background: var(--color-bg-secondary);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.12);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.project-image-wrapper:hover {
+  border-color: var(--color-text-secondary);
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.18);
+
+  transform: translateY(-3px);
+}
+
+.project-image {
+  display: block;
+
+  width: 100%;
+
+  max-height: 600px;
+
+  object-fit: cover;
+
+  border-radius: 13px;
+}
+
+/* ========================================
+   Project Content
+======================================== */
+
+.project-content {
+  max-width: 850px;
+}
+
+.project-description h2 {
+  margin: 0 0 18px;
+
+  font-size: 30px;
+
+  letter-spacing: -0.02em;
+
+  color: var(--color-text-primary);
+
+  transition: color 0.25s ease;
+}
+
+.project-description p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 17px;
+
+  line-height: 1.9;
+
+  transition: color 0.25s ease;
+}
+
+
+/* ========================================
+   Project Actions
+======================================== */
+
+.project-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 35px;
+}
+
+
+/* ========================================
+   Buttons
+======================================== */
+
+.btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  padding: 13px 22px;
+
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Primary */
+
+.btn-primary {
+  border: 1px solid var(--color-accent);
+
+  background: var(--color-accent);
+
+  color: var(--color-accent-text);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+
+  border-color: var(--color-accent-hover);
+}
+
+
+/* Secondary */
+
+.btn-secondary {
+  border: 1px solid var(--color-border-strong);
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--color-bg-secondary);
+
+  border-color: var(--color-text-primary);
+}
+
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 600px) {
+
+  .project-detail-page {
+    padding: 50px 0 70px;
+  }
+
+  .container {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .project-header h1 {
+    font-size: 40px;
+  }
+
+  .project-image-wrapper {
+    border-radius: 12px;
+
+    margin-bottom: 40px;
+  }
+
+  .project-description h2 {
+    font-size: 26px;
+  }
+
+  .project-description p {
+    font-size: 16px;
+
+    line-height: 1.8;
+  }
+
+  .project-actions {
+    flex-direction: column;
+  }
+
+  .project-actions .btn {
+    width: 100%;
+
+    text-align: center;
+  }
+
+  .state-actions {
+    flex-direction: column;
+  }
+
+}
+
+.project-year {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}

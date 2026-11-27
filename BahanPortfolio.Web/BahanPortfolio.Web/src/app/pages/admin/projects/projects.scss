@@ -1,0 +1,1019 @@
+/* ========================================
+   Admin Projects
+======================================== */
+
+.admin-projects {
+  width: 100%;
+
+  color: var(--color-text-primary);
+
+  transition:
+    color 0.25s ease;
+}
+
+
+/* ========================================
+   Page Header
+======================================== */
+
+.page-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.page-header h2 {
+  margin: 0 0 8px;
+
+  font-size: 28px;
+
+  color: var(--color-text-primary);
+
+  transition: color 0.25s ease;
+}
+
+.page-header p {
+  margin: 0;
+
+  color: var(--color-text-muted);
+
+  transition: color 0.25s ease;
+}
+
+
+/* ========================================
+   Add Project Button
+======================================== */
+
+.add-project-button {
+  border: 1px solid var(--color-accent);
+
+  border-radius: 6px;
+
+  padding: 10px 16px;
+
+  background: var(--color-accent);
+
+  color: var(--color-accent-text);
+
+  cursor: pointer;
+
+  font: inherit;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.add-project-button:hover {
+  background: var(--color-accent-hover);
+
+  border-color: var(--color-accent-hover);
+
+  transform: translateY(-1px);
+}
+
+
+/* ========================================
+   Loading / Empty / Error States
+======================================== */
+
+.loading-state,
+.empty-state,
+.error-state {
+  padding: 30px;
+
+  background: var(--color-bg-card);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 8px;
+
+  color: var(--color-text-secondary);
+
+  text-align: center;
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.error-state {
+  color: var(--color-error);
+}
+
+
+/* ========================================
+   Projects Table Container
+======================================== */
+
+.projects-table-container {
+  overflow-x: auto;
+
+  background: var(--color-bg-card);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 8px;
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* ========================================
+   Projects Table
+======================================== */
+
+.projects-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  color: var(--color-text-primary);
+
+  transition: color 0.25s ease;
+}
+
+.projects-table th,
+.projects-table td {
+  padding: 14px 16px;
+
+  text-align: left;
+
+  border-bottom: 1px solid var(--color-border);
+
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.projects-table th {
+  background: var(--color-bg-secondary);
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: var(--color-text-secondary);
+}
+
+.projects-table td {
+  font-size: 14px;
+
+  color: var(--color-text-primary);
+}
+
+.projects-table tbody tr {
+  transition:
+    background-color 0.2s ease;
+}
+
+.projects-table tbody tr:hover {
+  background: var(--color-bg-secondary);
+}
+
+
+/* Remove border from last row */
+
+.projects-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* ========================================
+   Status Badge
+======================================== */
+
+.status {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+
+/* Visible */
+
+.status.visible {
+  background: #e7f6ec;
+
+  color: #18794e;
+}
+
+
+/* Hidden */
+
+.status.hidden {
+  background: var(--color-bg-secondary);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Project Actions
+======================================== */
+
+.project-actions {
+  display: flex;
+
+  gap: 8px;
+
+  flex-wrap: wrap;
+}
+
+
+/* ========================================
+   Action Button
+======================================== */
+
+.action-button {
+  border: 1px solid var(--color-border-strong);
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary);
+
+  border-radius: 5px;
+
+  padding: 6px 10px;
+
+  cursor: pointer;
+
+  font: inherit;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.action-button:hover {
+  background: var(--color-bg-secondary);
+
+  border-color: var(--color-text-secondary);
+
+  color: var(--color-text-primary);
+
+  transform: translateY(-1px);
+}
+
+
+/* ========================================
+   Project Form Container
+======================================== */
+
+.project-form-container {
+  background: var(--color-bg-card);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 8px;
+
+  padding: 24px;
+
+  margin-bottom: 30px;
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* ========================================
+   Project Form Header
+======================================== */
+
+.project-form-header {
+  margin-bottom: 24px;
+}
+
+.project-form-header h3 {
+  margin: 0 0 8px;
+
+  font-size: 22px;
+
+  color: var(--color-text-primary);
+
+  transition: color 0.25s ease;
+}
+
+.project-form-header p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  transition: color 0.25s ease;
+}
+
+
+/* ========================================
+   Project Form
+======================================== */
+
+.project-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+
+/* ========================================
+   Form Group
+======================================== */
+
+.form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: var(--color-text-primary);
+
+  transition: color 0.25s ease;
+}
+
+
+/* ========================================
+   Form Inputs
+======================================== */
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 10px 12px;
+
+  border: 1px solid var(--color-border-strong);
+
+  border-radius: 6px;
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary);
+
+  font: inherit;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+
+  border-color: var(--color-text-primary);
+
+  box-shadow:
+    0 0 0 3px var(--color-bg-secondary);
+}
+
+
+/* ========================================
+   Checkbox
+======================================== */
+
+.form-checkbox {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.form-checkbox input {
+  width: 16px;
+  height: 16px;
+
+  accent-color: var(--color-accent);
+
+  cursor: pointer;
+}
+
+.form-checkbox label {
+  font-size: 14px;
+
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+
+  transition: color 0.25s ease;
+}
+
+
+/* ========================================
+   Form Actions
+======================================== */
+
+.form-actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  padding-top: 10px;
+}
+
+
+/* ========================================
+   Form Buttons
+======================================== */
+
+.cancel-button,
+.create-button {
+  border-radius: 6px;
+
+  padding: 10px 16px;
+
+  font: inherit;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+
+/* Cancel */
+
+.cancel-button {
+  border: 1px solid var(--color-border-strong);
+
+  background: var(--color-bg-secondary);
+
+  color: var(--color-text-primary);
+}
+
+.cancel-button:hover {
+  background: var(--color-bg-primary);
+
+  border-color: var(--color-text-primary);
+
+  transform: translateY(-1px);
+}
+
+
+/* Create / Save */
+
+.create-button {
+  border: 1px solid var(--color-accent);
+
+  background: var(--color-accent);
+
+  color: var(--color-accent-text);
+}
+
+.create-button:hover {
+  background: var(--color-accent-hover);
+
+  border-color: var(--color-accent-hover);
+
+  transform: translateY(-1px);
+}
+
+
+/* ========================================
+   Disabled Buttons
+======================================== */
+
+.cancel-button:disabled,
+.create-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+.create-button:disabled:hover {
+  background: var(--color-accent);
+
+  border-color: var(--color-accent);
+}
+
+.cancel-button:disabled:hover {
+  background: var(--color-bg-secondary);
+
+  border-color: var(--color-border-strong);
+}
+
+
+/* ========================================
+   Form Error
+======================================== */
+
+.form-error {
+  background: var(--color-bg-secondary);
+
+  color: var(--color-error);
+
+  border: 1px solid var(--color-border-strong);
+
+  border-radius: 6px;
+
+  padding: 12px 14px;
+
+  margin-bottom: 20px;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+/* ========================================
+   Visibility Control
+======================================== */
+
+.visibility-control {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+/* ========================================
+   Visibility Button
+======================================== */
+
+.visibility-button {
+  border: 1px solid var(--color-border-strong);
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary);
+
+  border-radius: 5px;
+
+  padding: 5px 9px;
+
+  cursor: pointer;
+
+  font: inherit;
+
+  font-size: 12px;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.visibility-button:hover {
+  background: var(--color-bg-secondary);
+
+  border-color: var(--color-text-secondary);
+
+  color: var(--color-text-primary);
+}
+
+.visibility-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   Delete Button
+======================================== */
+
+.delete-button {
+  color: var(--color-error);
+
+  border-color: var(--color-border-strong);
+}
+
+.delete-button:hover {
+  background: var(--color-bg-secondary);
+
+  color: var(--color-error);
+
+  border-color: var(--color-error);
+}
+
+.delete-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   Input Validation
+======================================== */
+
+.input-error {
+  border-color: var(--color-error) !important;
+}
+
+.input-error:focus {
+  box-shadow:
+    0 0 0 3px var(--color-bg-secondary);
+}
+
+.field-error {
+  color: var(--color-error);
+
+  font-size: 13px;
+}
+
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 768px) {
+
+  .page-header {
+    flex-direction: column;
+  }
+
+  .add-project-button {
+    width: 100%;
+  }
+
+  .projects-table th,
+  .projects-table td {
+    padding: 12px;
+  }
+
+  .project-form-container {
+    padding: 20px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .cancel-button,
+  .create-button {
+    width: 100%;
+  }
+
+}
+
+
+/* ========================================
+   Small Mobile
+======================================== */
+
+@media (max-width: 480px) {
+
+  .page-header h2 {
+    font-size: 24px;
+  }
+
+  .project-form-container {
+    padding: 16px;
+  }
+
+  .projects-table th,
+  .projects-table td {
+    padding: 10px;
+  }
+
+  .project-actions {
+    flex-direction: column;
+  }
+
+  .action-button,
+  .visibility-button {
+    width: 100%;
+  }
+
+}
+
+
+/* ========================================
+   Project Image
+======================================== */
+
+.image-source-options {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 4px;
+}
+
+
+.image-source-option {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+
+  transition: color 0.25s ease;
+}
+
+
+.image-source-option input {
+  width: 16px;
+  height: 16px;
+
+  margin: 0;
+
+  accent-color: var(--color-accent);
+
+  cursor: pointer;
+}
+
+
+/* ========================================
+   Image Upload Area
+======================================== */
+
+.image-upload-area {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 16px;
+
+  border: 1px dashed var(--color-border-strong);
+
+  border-radius: 6px;
+
+  background: var(--color-bg-secondary);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+/* ========================================
+   Choose Image Button
+======================================== */
+
+.image-upload-button {
+  align-self: flex-start;
+
+  border: 1px solid var(--color-border-strong);
+
+  border-radius: 6px;
+
+  padding: 9px 14px;
+
+  background: var(--color-bg-primary);
+
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+
+  font: inherit;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+
+.image-upload-button:hover {
+  background: var(--color-bg-secondary);
+
+  border-color: var(--color-text-primary);
+
+  transform: translateY(-1px);
+}
+
+
+/* ========================================
+   Selected Image
+======================================== */
+
+.selected-image {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 10px 12px;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 6px;
+
+  background: var(--color-bg-card);
+
+  color: var(--color-text-secondary);
+
+  font-size: 13px;
+
+  word-break: break-word;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+
+/* ========================================
+   Clear Image Button
+======================================== */
+
+.clear-image-button {
+  flex-shrink: 0;
+
+  border: none;
+
+  padding: 4px 8px;
+
+  background: transparent;
+
+  color: var(--color-error);
+
+  cursor: pointer;
+
+  font: inherit;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+.clear-image-button:hover {
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   Image Preview
+======================================== */
+
+.image-preview {
+  width: 100%;
+
+  max-width: 500px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 6px;
+
+  background: var(--color-bg-primary);
+
+  margin: 0 auto;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+.image-preview img {
+  display: block;
+
+  width: 100%;
+
+  max-height: 300px;
+
+  object-fit: contain;
+}
+
+
+/* ========================================
+   Image Upload Responsive
+======================================== */
+
+@media (max-width: 480px) {
+
+  .image-source-options {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+
+  .selected-image {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+
+  .clear-image-button {
+    padding-left: 0;
+  }
+
+}
+
+.year-range {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.year-field {
+  flex: 1;
+}
+
+.year-field > label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.year-separator {
+  padding-bottom: 10px;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .year-range {
+    gap: 8px;
+  }
+}

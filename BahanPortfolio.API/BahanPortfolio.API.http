@@ -1,0 +1,6 @@
+@BahanPortfolio.API_HostAddress = http://localhost:5209
+
+GET {{BahanPortfolio.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
