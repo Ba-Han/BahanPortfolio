@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:views="clr-namespace:BahanPortfolio.MAUI.Views"
+    xmlns:vm="clr-namespace:BahanPortfolio.MAUI.ViewModels"
+    x:Class="BahanPortfolio.MAUI.Views.ProjectDetailPage"
+    x:DataType="vm:ProjectDetailViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding
+        Light={StaticResource LightBgPrimary},
+        Dark={StaticResource DarkBgPrimary}}">
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior
+            StatusBarColor="{AppThemeBinding
+                Light={StaticResource LightBgPrimary},
+                Dark={StaticResource DarkBgPrimary}}"
+            StatusBarStyle="{AppThemeBinding Light=DarkContent, Dark=LightContent}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="*,Auto">
+        <RefreshView
+            Grid.Row="0"
+            IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
+            Command="{Binding RefreshProjectCommand}"
+            RefreshColor="{StaticResource LightAccent}">
+
+            <ScrollView>
+                <VerticalStackLayout Padding="20,16,20,24" Spacing="20">
+
+                    <!-- BACK LINK -->
+                    <Button
+                        Text="← Back to Projects"
+                        Command="{Binding GoBackCommand}"
+                        BackgroundColor="Transparent"
+                        BorderWidth="0"
+                        Padding="0"
+                        HorizontalOptions="Start"
+                        FontSize="14"
+                        FontFamily="OpenSansSemibold"
+                        TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                    Dark={StaticResource DarkAccent}}" />
+
+                    <!-- 1. LOADING STATE -->
+                    <VerticalStackLayout
+                        IsVisible="{Binding IsBusy}"
+                        Spacing="12"
+                        Margin="0,40,0,0"
+                        HorizontalOptions="Center">
+                        <ActivityIndicator
+                            IsRunning="{Binding IsBusy}"
+                            HorizontalOptions="Center"
+                            Color="{AppThemeBinding Light={StaticResource LightAccent},
+                                                    Dark={StaticResource DarkAccent}}" />
+                        <Label
+                            Text="Loading project..."
+                            FontSize="20"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                        Dark={StaticResource DarkTextPrimary}}" />
+                        <Label
+                            Text="Please wait while the project information is loaded."
+                            FontSize="14"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                        Dark={StaticResource DarkTextSecondary}}" />
+                    </VerticalStackLayout>
+
+                    <!-- 2. NOT FOUND STATE -->
+                    <VerticalStackLayout
+                        IsVisible="{Binding NotFound}"
+                        Spacing="12"
+                        Margin="0,40,0,0"
+                        HorizontalOptions="Center">
+                        <Border
+                            WidthRequest="56"
+                            HeightRequest="56"
+                            StrokeShape="RoundRectangle 28"
+                            Stroke="{AppThemeBinding Light={StaticResource LightBorder},
+                                                     Dark={StaticResource DarkBorder}}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightBgSecondary},
+                                                              Dark={StaticResource DarkBgSecondary}}"
+                            HorizontalOptions="Center">
+                            <Label
+                                Text="?"
+                                FontSize="24"
+                                FontAttributes="Bold"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                            Dark={StaticResource DarkTextPrimary}}" />
+                        </Border>
+                        <Label
+                            Text="Project Not Found"
+                            FontSize="22"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                        Dark={StaticResource DarkTextPrimary}}" />
+                        <Label
+                            Text="The project you're looking for doesn't exist or is no longer available."
+                            FontSize="14"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                        Dark={StaticResource DarkTextSecondary}}" />
+                        <Button
+                            Text="Back to Projects"
+                            Command="{Binding GoBackCommand}"
+                            Style="{StaticResource PrimaryButton}"
+                            Margin="0,8,0,0" />
+                    </VerticalStackLayout>
+
+                    <!-- 3. API ERROR STATE -->
+                    <Border
+                        IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotEmptyConverter}}"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="{AppThemeBinding Light={StaticResource LightErrorBorder},
+                                                 Dark={StaticResource DarkErrorBorder}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightErrorBg},
+                                                          Dark={StaticResource DarkErrorBg}}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label
+                                Text="Something went wrong"
+                                FontSize="18"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light={StaticResource LightError},
+                                                            Dark={StaticResource DarkError}}" />
+                            <Label
+                                Text="{Binding ErrorMessage}"
+                                FontSize="14"
+                                TextColor="{AppThemeBinding Light={StaticResource LightError},
+                                                            Dark={StaticResource DarkError}}" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button
+                                    Grid.Column="0"
+                                    Text="Try Again"
+                                    Command="{Binding LoadProjectCommand}"
+                                    Style="{StaticResource PrimaryButton}" />
+                                <Button
+                                    Grid.Column="1"
+                                    Text="Back to Projects"
+                                    Command="{Binding GoBackCommand}"
+                                    Style="{StaticResource SecondaryButton}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- 4. PROJECT DETAIL CONTENT -->
+                    <VerticalStackLayout
+                        IsVisible="{Binding HasProject}"
+                        Spacing="20">
+
+                        <!-- HEADER -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label
+                                Text="PROJECT"
+                                FontSize="12"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                CharacterSpacing="1.5"
+                                TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                            Dark={StaticResource DarkAccent}}" />
+
+                            <Label
+                                Text="{Binding Project.Title}"
+                                FontSize="28"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                            Dark={StaticResource DarkTextPrimary}}" />
+
+                            <Label
+                                Text="{Binding Project.PeriodText}"
+                                IsVisible="{Binding Project.PeriodText, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                FontSize="13"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextMuted},
+                                                            Dark={StaticResource DarkTextMuted}}" />
+                        </VerticalStackLayout>
+
+                        <!-- BUILD WITH / TECHNOLOGIES -->
+                        <VerticalStackLayout
+                            Spacing="8"
+                            IsVisible="{Binding Project.Technologies, Converter={StaticResource IsStringNotEmptyConverter}}">
+                            <Label
+                                Text="Build with"
+                                FontSize="14"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                            Dark={StaticResource DarkTextPrimary}}" />
+
+                            <FlexLayout
+                                BindableLayout.ItemsSource="{Binding TechnologyList}"
+                                Wrap="Wrap"
+                                JustifyContent="Start"
+                                AlignItems="Center">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Border
+                                            Padding="12,6"
+                                            Margin="0,0,8,8"
+                                            StrokeShape="RoundRectangle 16"
+                                            Stroke="{AppThemeBinding Light={StaticResource LightBorder},
+                                                                     Dark={StaticResource DarkBorder}}"
+                                            BackgroundColor="{AppThemeBinding Light={StaticResource LightBgSecondary},
+                                                                              Dark={StaticResource DarkBgSecondary}}">
+                                            <Label
+                                                Text="{Binding .}"
+                                                FontSize="12"
+                                                FontFamily="OpenSansSemibold"
+                                                TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                            Dark={StaticResource DarkTextPrimary}}" />
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+                        </VerticalStackLayout>
+
+                        <!-- COVER IMAGE -->
+                        <Border
+                            IsVisible="{Binding Project.ImageUrl, Converter={StaticResource IsStringNotEmptyConverter}}"
+                            Padding="0"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="0"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightBgSecondary},
+                                                              Dark={StaticResource DarkBgSecondary}}">
+                            <Image
+                                Source="{Binding Project.ImageUrl, Converter={StaticResource ProjectImageUrlConverter}}"
+                                HeightRequest="220"
+                                Aspect="AspectFill" />
+                        </Border>
+
+                        <!-- ABOUT THIS PROJECT -->
+                        <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label
+                                    Text="About this project"
+                                    FontSize="18"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Label
+                                    Text="{Binding Project.Description}"
+                                    FontSize="14"
+                                    LineHeight="1.4"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                                Dark={StaticResource DarkTextSecondary}}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- CHALLENGES -->
+                        <Border
+                            IsVisible="{Binding Project.Challenge, Converter={StaticResource IsStringNotEmptyConverter}}"
+                            Style="{StaticResource CardStyle}"
+                            Padding="16"
+                            StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label
+                                    Text="Challenges"
+                                    FontSize="18"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Label
+                                    Text="{Binding Project.Challenge}"
+                                    FontSize="14"
+                                    LineHeight="1.4"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                                Dark={StaticResource DarkTextSecondary}}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- SOLUTIONS -->
+                        <Border
+                            IsVisible="{Binding Project.Solution, Converter={StaticResource IsStringNotEmptyConverter}}"
+                            Style="{StaticResource CardStyle}"
+                            Padding="16"
+                            StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label
+                                    Text="Solutions"
+                                    FontSize="18"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Label
+                                    Text="{Binding Project.Solution}"
+                                    FontSize="14"
+                                    LineHeight="1.4"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                                Dark={StaticResource DarkTextSecondary}}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- ACTION LINKS -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,4,0,0">
+                            <Button
+                                Grid.Column="0"
+                                Text="View Live Project ↗"
+                                IsVisible="{Binding Project.ProjectUrl, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding OpenUrlCommand}"
+                                CommandParameter="{Binding Project.ProjectUrl}" />
+
+                            <Button
+                                Grid.Column="1"
+                                Text="View on GitHub ↗"
+                                IsVisible="{Binding Project.GithubUrl, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding OpenUrlCommand}"
+                                CommandParameter="{Binding Project.GithubUrl}" />
+                        </Grid>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+
+        <!-- FOOTER -->
+        <views:FooterView Grid.Row="1" />
+    </Grid>
+
+</ContentPage>

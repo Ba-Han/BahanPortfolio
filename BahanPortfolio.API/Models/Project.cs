@@ -8,6 +8,10 @@
 
 		public string Description { get; set; } = string.Empty;
 
+		public string Challenge { get; set; } = string.Empty;
+
+		public string Solution { get; set; } = string.Empty;
+
 		public string? ImageUrl { get; set; }
 
 		public string? ProjectUrl { get; set; }

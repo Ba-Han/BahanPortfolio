@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BahanPortfolio.MAUI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:BahanPortfolio.MAUI.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1D1D1D}"
+    Shell.TabBarForegroundColor="{AppThemeBinding Light=#F08080, Dark=#F08080}"
+    Shell.TabBarUnselectedColor="{AppThemeBinding Light=#888888, Dark=#888888}"
+    Shell.TabBarTitleColor="{AppThemeBinding Light=#F08080, Dark=#F08080}"
+    Shell.BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#111111}"
+    Shell.ForegroundColor="{AppThemeBinding Light=#222222, Dark=#F5F5F5}"
+    Shell.TitleColor="{AppThemeBinding Light=#222222, Dark=#F5F5F5}">
+
+    <TabBar>
+
+        <!-- HOME -->
+        <ShellContent
+            Title="Home"
+            Icon="home.png"
+            Route="home"
+            ContentTemplate="{DataTemplate views:HomePage}"/>
+
+        <!-- PROJECTS -->
+        <ShellContent
+            Title="Projects"
+            Icon="projects.png"
+            Route="projects"
+            ContentTemplate="{DataTemplate views:ProjectsPage}"/>
+
+        <!-- ABOUT -->
+        <ShellContent
+            Title="About Me"
+            Icon="about.png"
+            Route="about"
+            ContentTemplate="{DataTemplate views:AboutPage}"/>
+
+        <!-- CONTACT -->
+        <ShellContent
+            Title="Contact Me"
+            Icon="contact.png"
+            Route="contact"
+            ContentTemplate="{DataTemplate views:ContactPage}"/>
+
+    </TabBar>
+
+</Shell>

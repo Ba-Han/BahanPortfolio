@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:views="clr-namespace:BahanPortfolio.MAUI.Views"
+    xmlns:models="clr-namespace:BahanPortfolio.MAUI.Models"
+    xmlns:vm="clr-namespace:BahanPortfolio.MAUI.ViewModels"
+    x:Class="BahanPortfolio.MAUI.Views.AboutPage"
+    x:DataType="vm:AboutViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding
+        Light={StaticResource LightBgPrimary},
+        Dark={StaticResource DarkBgPrimary}}">
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior
+            StatusBarColor="{AppThemeBinding
+                Light={StaticResource LightBgPrimary},
+                Dark={StaticResource DarkBgPrimary}}"
+            StatusBarStyle="{AppThemeBinding Light=DarkContent, Dark=LightContent}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="*,Auto">
+        <RefreshView
+            Grid.Row="0"
+            IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
+            Command="{Binding RefreshCommand}"
+            RefreshColor="{StaticResource LightAccent}">
+
+            <ScrollView>
+                <VerticalStackLayout Padding="20,16,20,24" Spacing="24">
+
+                    <!-- HERO -->
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="ABOUT ME"
+                            FontSize="12"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            CharacterSpacing="1.5"
+                            TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                        Dark={StaticResource DarkAccent}}" />
+
+                        <Label
+                            FontSize="28"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            LineHeight="1.2">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span
+                                        Text="Building useful software "
+                                        TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                    Dark={StaticResource DarkTextPrimary}}" />
+                                    <Span
+                                        Text="with clean and practical solutions."
+                                        TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                                    Dark={StaticResource DarkAccent}}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        <Label
+                            Text="I'm a software developer who enjoys building web and mobile applications and learning new technologies along the way. I focus on creating applications that are reliable, maintainable, and easy to use."
+                            FontSize="14"
+                            LineHeight="1.4"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                        Dark={StaticResource DarkTextSecondary}}" />
+                    </VerticalStackLayout>
+
+                    <!-- WHO I AM -->
+                    <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                        <VerticalStackLayout Spacing="10">
+                            <Label
+                                Text="WHO I AM"
+                                FontSize="12"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                CharacterSpacing="1.5"
+                                TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                            Dark={StaticResource DarkAccent}}" />
+                            <Label
+                                Text="A little bit about me"
+                                FontSize="20"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                            Dark={StaticResource DarkTextPrimary}}" />
+                            <Label
+                                Text="I enjoy solving problems through software and turning ideas into working applications. My development experience includes backend APIs, web applications, databases, and mobile applications."
+                                FontSize="14"
+                                LineHeight="1.4"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                            Dark={StaticResource DarkTextSecondary}}" />
+                            <Label
+                                Text="I like understanding how systems work from end to end, from the user interface and API layer to database design and deployment."
+                                FontSize="14"
+                                LineHeight="1.4"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                            Dark={StaticResource DarkTextSecondary}}" />
+                            <Label
+                                Text="I'm also continuously learning and improving my development skills by working on personal projects and exploring new technologies."
+                                FontSize="14"
+                                LineHeight="1.4"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                            Dark={StaticResource DarkTextSecondary}}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- WHAT I DO -->
+                    <VerticalStackLayout Spacing="12">
+                        <Label
+                            Text="WHAT I DO"
+                            FontSize="12"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            CharacterSpacing="1.5"
+                            TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                        Dark={StaticResource DarkAccent}}" />
+                        <Label
+                            Text="Areas I work with"
+                            FontSize="20"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                        Dark={StaticResource DarkTextPrimary}}" />
+                        <Label
+                            Text="These are some of the areas I enjoy working on."
+                            FontSize="14"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                        Dark={StaticResource DarkTextSecondary}}" />
+
+                        <!-- Service 1 -->
+                        <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    Text="&lt;/&gt;"
+                                    FontSize="16"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                                Dark={StaticResource DarkAccent}}" />
+                                <Label
+                                    Text="Web Development"
+                                    FontSize="16"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Label
+                                    Text="Building modern web applications with structured frontend and backend architectures."
+                                    FontSize="14"
+                                    LineHeight="1.35"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                                Dark={StaticResource DarkTextSecondary}}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Service 2 -->
+                        <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    Text="API"
+                                    FontSize="16"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                                Dark={StaticResource DarkAccent}}" />
+                                <Label
+                                    Text="Backend &amp; APIs"
+                                    FontSize="16"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Label
+                                    Text="Developing REST APIs, authentication systems, business logic, and integrations using modern backend technologies."
+                                    FontSize="14"
+                                    LineHeight="1.35"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                                Dark={StaticResource DarkTextSecondary}}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Service 3 -->
+                        <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    Text="DB"
+                                    FontSize="16"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                                Dark={StaticResource DarkAccent}}" />
+                                <Label
+                                    Text="Database Development"
+                                    FontSize="16"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Label
+                                    Text="Designing and working with relational databases, queries, data models, and Entity Framework Core."
+                                    FontSize="14"
+                                    LineHeight="1.35"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                                Dark={StaticResource DarkTextSecondary}}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Service 4 -->
+                        <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    Text="APP"
+                                    FontSize="16"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                                Dark={StaticResource DarkAccent}}" />
+                                <Label
+                                    Text="Mobile Development"
+                                    FontSize="16"
+                                    FontFamily="OpenSansSemibold"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Label
+                                    Text="Building cross-platform mobile applications and connecting them with backend APIs and services."
+                                    FontSize="14"
+                                    LineHeight="1.35"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                                Dark={StaticResource DarkTextSecondary}}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- TECHNICAL SKILLS (FROM API) -->
+                    <VerticalStackLayout Spacing="12">
+                        <Label
+                            Text="TECHNOLOGIES"
+                            FontSize="12"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            CharacterSpacing="1.5"
+                            TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                        Dark={StaticResource DarkAccent}}" />
+                        <Label
+                            Text="Technical skills"
+                            FontSize="20"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                        Dark={StaticResource DarkTextPrimary}}" />
+                        <Label
+                            Text="Technologies and tools I work with or continue to learn."
+                            FontSize="14"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                        Dark={StaticResource DarkTextSecondary}}" />
+
+                        <!-- Loading -->
+                        <ActivityIndicator
+                            IsRunning="{Binding IsBusy}"
+                            IsVisible="{Binding IsBusy}"
+                            HorizontalOptions="Center"
+                            Color="{AppThemeBinding Light={StaticResource LightAccent},
+                                                    Dark={StaticResource DarkAccent}}" />
+
+                        <!-- Error Banner -->
+                        <Border
+                            IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotEmptyConverter}}"
+                            Padding="12"
+                            StrokeShape="RoundRectangle 8"
+                            Stroke="{AppThemeBinding Light={StaticResource LightErrorBorder},
+                                                     Dark={StaticResource DarkErrorBorder}}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightErrorBg},
+                                                              Dark={StaticResource DarkErrorBg}}">
+                            <Label
+                                Text="{Binding ErrorMessage}"
+                                FontSize="13"
+                                TextColor="{AppThemeBinding Light={StaticResource LightError},
+                                                        Dark={StaticResource DarkError}}" />
+                        </Border>
+
+                        <!-- Dynamic Skill Groups -->
+                        <VerticalStackLayout
+                            Spacing="12"
+                            BindableLayout.ItemsSource="{Binding Skills}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:Skill">
+                                    <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                                        <VerticalStackLayout Spacing="10">
+                                            <Label
+                        Text="{Binding Category}"
+                        FontSize="16"
+                        FontFamily="OpenSansSemibold"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                    Dark={StaticResource DarkTextPrimary}}" />
+
+                                            <FlexLayout
+                        BindableLayout.ItemsSource="{Binding TechnologyList}"
+                        Wrap="Wrap"
+                        JustifyContent="Start"
+                        AlignItems="Center">
+                                                <BindableLayout.ItemTemplate>
+                                                    <DataTemplate x:DataType="x:String">
+                                                        <Border
+                                    Padding="12,6"
+                                    Margin="0,0,8,8"
+                                    StrokeShape="RoundRectangle 16"
+                                    Stroke="{AppThemeBinding Light={StaticResource LightBorder},
+                                                             Dark={StaticResource DarkBorder}}"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource LightBgSecondary},
+                                                                      Dark={StaticResource DarkBgSecondary}}">
+                                                            <Label
+                                        Text="{Binding .}"
+                                        FontSize="12"
+                                        FontFamily="OpenSansSemibold"
+                                        TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                    Dark={StaticResource DarkTextPrimary}}" />
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </BindableLayout.ItemTemplate>
+                                            </FlexLayout>
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- MY APPROACH -->
+                    <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                        <VerticalStackLayout Spacing="10">
+                            <Label
+                                Text="MY APPROACH"
+                                FontSize="12"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                CharacterSpacing="1.5"
+                                TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                            Dark={StaticResource DarkAccent}}" />
+                            <Label
+                                Text="Keep learning. Keep building."
+                                FontSize="20"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                            Dark={StaticResource DarkTextPrimary}}" />
+                            <Label
+                                Text="I believe the best way to improve as a developer is to keep building real applications, understand the problems behind them, and continuously improve the solution."
+                                FontSize="14"
+                                LineHeight="1.4"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                            Dark={StaticResource DarkTextSecondary}}" />
+                            <Label
+                                Text="My goal is to develop software that is not only functional, but also maintainable, scalable, and understandable for the people who work with it."
+                                FontSize="14"
+                                LineHeight="1.4"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                            Dark={StaticResource DarkTextSecondary}}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- CTA -->
+                    <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                        <VerticalStackLayout Spacing="12">
+                            <Label
+                                Text="LET'S CONNECT"
+                                FontSize="12"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                CharacterSpacing="1.5"
+                                TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                            Dark={StaticResource DarkAccent}}" />
+                            <Label
+                                Text="Want to see what I've built?"
+                                FontSize="20"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                            Dark={StaticResource DarkTextPrimary}}" />
+                            <Label
+                                Text="Take a look at my projects or get in touch with me."
+                                FontSize="14"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                            Dark={StaticResource DarkTextSecondary}}" />
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,0">
+                                <Button
+                                    Grid.Column="0"
+                                    Text="View My Projects"
+                                    Style="{StaticResource PrimaryButton}"
+                                    FontSize="12"
+                                    Padding="8,0"
+                                    LineBreakMode="NoWrap"
+                                    Command="{Binding GoToProjectsCommand}" />
+                                <Button
+                                    Grid.Column="1"
+                                    Text="Contact Me"
+                                    Style="{StaticResource SecondaryButton}"
+                                    FontSize="12"
+                                    Padding="8,0"
+                                    LineBreakMode="NoWrap"
+                                    Command="{Binding GoToContactCommand}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+
+        <!-- FOOTER -->
+        <views:FooterView Grid.Row="1" />
+    </Grid>
+
+</ContentPage>

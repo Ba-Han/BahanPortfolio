@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ========================================
+         LIGHT THEME COLORS
+    ========================================= -->
+
+    <!-- Backgrounds -->
+    <Color x:Key="LightBgPrimary">#FFFFFF</Color>
+    <Color x:Key="LightBgSecondary">#F5F5F5</Color>
+    <Color x:Key="LightBgCard">#FFFFFF</Color>
+    <Color x:Key="LightBgHover">#F08080</Color>
+    <Color x:Key="LightBgInput">#FFFFFF</Color>
+
+    <!-- Text -->
+    <Color x:Key="LightTextPrimary">#222222</Color>
+    <Color x:Key="LightTextSecondary">#666666</Color>
+    <Color x:Key="LightTextMuted">#888888</Color>
+    <Color x:Key="LightTextDisabled">#AAAAAA</Color>
+
+    <!-- Borders -->
+    <Color x:Key="LightBorder">#F08080</Color>
+    <Color x:Key="LightBorderStrong">#F08080</Color>
+
+    <!-- Accent -->
+    <Color x:Key="LightAccent">#F08080</Color>
+    <Color x:Key="LightAccentHover">#000000</Color>
+    <Color x:Key="LightAccentText">#FFFFFF</Color>
+
+    <!-- Links -->
+    <Color x:Key="LightLink">#222222</Color>
+    <Color x:Key="LightLinkHover">#F08080</Color>
+
+    <!-- Code -->
+    <Color x:Key="LightCodeBg">#1D1D1D</Color>
+    <Color x:Key="LightCodeText">#DDDDDD</Color>
+
+    <!-- Status -->
+    <Color x:Key="LightError">#F08080</Color>
+    <Color x:Key="LightErrorBg">#FEF2F2</Color>
+    <Color x:Key="LightErrorBorder">#FECACA</Color>
+
+    <Color x:Key="LightSuccess">#18794E</Color>
+    <Color x:Key="LightSuccessBg">#E7F6EC</Color>
+    <Color x:Key="LightSuccessBorder">#B7E1C4</Color>
+
+    <Color x:Key="LightRead">#32CD32</Color>
+    <Color x:Key="LightUnread">#F08080</Color>
+
+    <!-- Focus -->
+    <Color x:Key="LightFocus">#555555</Color>
+    <Color x:Key="LightFocusRing">#1F222222</Color>
+
+
+    <!-- ========================================
+         DARK THEME COLORS
+    ========================================= -->
+
+    <!-- Backgrounds -->
+    <Color x:Key="DarkBgPrimary">#000000</Color>
+    <Color x:Key="DarkBgSecondary">#1A1A1A</Color>
+    <Color x:Key="DarkBgCard">#1D1D1D</Color>
+    <Color x:Key="DarkBgHover">#F08080</Color>
+    <Color x:Key="DarkBgInput">#1D1D1D</Color>
+
+    <!-- Text -->
+    <Color x:Key="DarkTextPrimary">#F5F5F5</Color>
+    <Color x:Key="DarkTextSecondary">#B5B5B5</Color>
+    <Color x:Key="DarkTextMuted">#888888</Color>
+    <Color x:Key="DarkTextDisabled">#666666</Color>
+
+    <!-- Borders -->
+    <Color x:Key="DarkBorder">#F08080</Color>
+    <Color x:Key="DarkBorderStrong">#F5F5F5</Color>
+
+    <!-- Accent -->
+    <Color x:Key="DarkAccent">#FFFFFF</Color>
+    <Color x:Key="DarkAccentHover">#F08080</Color>
+    <Color x:Key="DarkAccentText">#111111</Color>
+
+    <!-- Links -->
+    <Color x:Key="DarkLink">#F5F5F5</Color>
+    <Color x:Key="DarkLinkHover">#F08080</Color>
+
+    <!-- Code -->
+    <Color x:Key="DarkCodeBg">#0D0D0D</Color>
+    <Color x:Key="DarkCodeText">#DDDDDD</Color>
+
+    <!-- Status -->
+    <Color x:Key="DarkError">#F08080</Color>
+    <Color x:Key="DarkErrorBg">#35191D</Color>
+    <Color x:Key="DarkErrorBorder">#6B2932</Color>
+
+    <Color x:Key="DarkSuccess">#65D48A</Color>
+    <Color x:Key="DarkSuccessBg">#183322</Color>
+    <Color x:Key="DarkSuccessBorder">#285B3A</Color>
+
+    <Color x:Key="DarkRead">#32CD32</Color>
+    <Color x:Key="DarkUnread">#F5F5F5</Color>
+
+    <!-- Focus -->
+    <Color x:Key="DarkFocus">#BBBBBB</Color>
+    <Color x:Key="DarkFocusRing">#1FFFFFFF</Color>
+
+</ResourceDictionary>

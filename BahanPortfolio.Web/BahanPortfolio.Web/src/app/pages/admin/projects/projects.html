@@ -110,6 +110,38 @@
 
         </div>
 
+
+        <div class="form-group">
+
+          <label for="challenge">
+            Challenge
+          </label>
+
+          <textarea
+            id="challenge"
+            rows="5"
+            [(ngModel)]="newProject.challenge"
+            placeholder="Describe any key challenges you faced (optional)...">
+          </textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="solution">
+            Solution
+          </label>
+
+          <textarea
+            id="solution"
+            rows="5"
+            [(ngModel)]="newProject.solution"
+            placeholder="Describe any key solution you solved (optional)...">
+          </textarea>
+
+        </div>
+
         <!-- ========================================
             Project Image
         ======================================== -->
@@ -468,6 +500,38 @@
               </div>
 
             }
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="editChallenge">
+            Challenge
+          </label>
+
+          <textarea
+            id="editChallenge"
+            rows="5"
+            [(ngModel)]="editProject.challenge"
+            placeholder="Describe any key challenges you faced (optional)...">
+          </textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="editSolution">
+            Solution
+          </label>
+
+          <textarea
+            id="solution"
+            rows="5"
+            [(ngModel)]="editProject.solution"
+            placeholder="Describe any key solution you solved (optional)...">
+          </textarea>
 
         </div>
 

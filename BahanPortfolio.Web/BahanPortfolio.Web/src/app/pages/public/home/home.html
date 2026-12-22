@@ -157,7 +157,9 @@
                 }
               </div>
 
-              <p>{{ project.description }}</p>
+              <p class="project-description" [title]="project.description">
+                {{ project.description }}
+              </p>
 
               @if (project.technologies) {
                 <p class="technologies">

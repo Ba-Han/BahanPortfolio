@@ -74,6 +74,8 @@ namespace BahanPortfolio.API.Controllers.Admin
 
 			existingProject.Title = project.Title;
 			existingProject.Description = project.Description;
+			existingProject.Challenge = project.Challenge;
+			existingProject.Solution = project.Solution;
 			existingProject.ImageUrl = project.ImageUrl;
 			existingProject.ProjectUrl = project.ProjectUrl;
 			existingProject.GithubUrl = project.GithubUrl;

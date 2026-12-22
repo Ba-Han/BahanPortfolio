@@ -26,6 +26,8 @@ export class Projects implements OnInit {
   newProject: ProjectRequest = {
     title: '',
     description: '',
+    challenge: '',
+    solution: '',
     imageUrl: '',
     projectUrl: '',
     githubUrl: '',
@@ -44,6 +46,8 @@ export class Projects implements OnInit {
   editProject: ProjectRequest = {
     title: '',
     description: '',
+    challenge: '',
+    solution: '',
     imageUrl: '',
     projectUrl: '',
     githubUrl: '',
@@ -145,6 +149,8 @@ export class Projects implements OnInit {
     this.newProject = {
       title: '',
       description: '',
+      challenge: '',
+      solution: '',
       imageUrl: '',
       projectUrl: '',
       githubUrl: '',
@@ -274,6 +280,8 @@ export class Projects implements OnInit {
     this.editProject = {
       title: project.title,
       description: project.description,
+      challenge: project.challenge,
+      solution: project.solution,
       imageUrl: project.imageUrl ?? '',
       projectUrl: project.projectUrl ?? '',
       githubUrl: project.githubUrl ?? '',
@@ -430,7 +438,9 @@ export class Projects implements OnInit {
 
     const updatedProject: ProjectRequest = {
       title: project.title,
-      description: project.description,
+      description: project.description,      
+      challenge: project.challenge,
+      solution: project.solution,
       imageUrl: project.imageUrl ?? '',
       projectUrl: project.projectUrl ?? '',
       githubUrl: project.githubUrl ?? '',

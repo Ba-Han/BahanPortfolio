@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:views="clr-namespace:BahanPortfolio.MAUI.Views"
+    xmlns:vm="clr-namespace:BahanPortfolio.MAUI.ViewModels"
+    x:Class="BahanPortfolio.MAUI.Views.ContactPage"
+    x:DataType="vm:ContactViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding
+        Light={StaticResource LightBgPrimary},
+        Dark={StaticResource DarkBgPrimary}}">
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior
+            StatusBarColor="{AppThemeBinding
+                Light={StaticResource LightBgPrimary},
+                Dark={StaticResource DarkBgPrimary}}"
+            StatusBarStyle="{AppThemeBinding Light=DarkContent, Dark=LightContent}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20,16,20,24" Spacing="24">
+
+                <!-- HERO -->
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="GET IN TOUCH"
+                        FontSize="12"
+                        FontFamily="OpenSansSemibold"
+                        FontAttributes="Bold"
+                        CharacterSpacing="1.5"
+                        TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                    Dark={StaticResource DarkAccent}}" />
+
+                    <Label
+                        FontSize="28"
+                        FontFamily="OpenSansSemibold"
+                        FontAttributes="Bold"
+                        LineHeight="1.2">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span
+                                    Text="Let's talk about "
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Span
+                                    Text="your next project."
+                                    TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                                Dark={StaticResource DarkAccent}}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                    <Label
+                        Text="Whether you have a project idea, a question, or simply want to connect, feel free to send me a message."
+                        FontSize="14"
+                        LineHeight="1.4"
+                        TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                    Dark={StaticResource DarkTextSecondary}}" />
+                </VerticalStackLayout>
+
+                <!-- CONTACT INFORMATION -->
+                <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="14">
+                        <Label
+                            Text="CONTACT"
+                            FontSize="12"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            CharacterSpacing="1.5"
+                            TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                        Dark={StaticResource DarkAccent}}" />
+                        <Label
+                            Text="I'd love to hear from you."
+                            FontSize="20"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                        Dark={StaticResource DarkTextPrimary}}" />
+                        <Label
+                            Text="You can contact me using the form or through one of the channels below."
+                            FontSize="14"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                        Dark={StaticResource DarkTextSecondary}}" />
+
+                        <!-- Email -->
+                        <Grid ColumnDefinitions="40,*" ColumnSpacing="12">
+                            <Border
+                                Grid.Column="0"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                StrokeShape="RoundRectangle 20"
+                                Stroke="{AppThemeBinding Light={StaticResource LightBorder},
+                                                         Dark={StaticResource DarkBorder}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource LightBgSecondary},
+                                                                  Dark={StaticResource DarkBgSecondary}}">
+                                <Label
+                                    Text="@"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                                Dark={StaticResource DarkAccent}}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label
+                                    Text="Email"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextMuted},
+                                                                Dark={StaticResource DarkTextMuted}}" />
+                                <Label
+                                    Text="khunbahan.kbh1234@gmail.com"
+                                    FontSize="14"
+                                    FontFamily="OpenSansSemibold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding OpenUrlCommand}"
+                                            CommandParameter="mailto:khunbahan.kbh1234@gmail.com" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- GitHub -->
+                        <Grid ColumnDefinitions="40,*" ColumnSpacing="12">
+                            <Border
+                                Grid.Column="0"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                StrokeShape="RoundRectangle 20"
+                                Stroke="{AppThemeBinding Light={StaticResource LightBorder},
+                                                         Dark={StaticResource DarkBorder}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource LightBgSecondary},
+                                                                  Dark={StaticResource DarkBgSecondary}}">
+                                <Label
+                                    Text="GH"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                                Dark={StaticResource DarkAccent}}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label
+                                    Text="GitHub"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextMuted},
+                                                                Dark={StaticResource DarkTextMuted}}" />
+                                <Label
+                                    Text="github.com/Ba-Han"
+                                    FontSize="14"
+                                    FontFamily="OpenSansSemibold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding OpenUrlCommand}"
+                                            CommandParameter="https://github.com/Ba-Han" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- LinkedIn -->
+                        <Grid ColumnDefinitions="40,*" ColumnSpacing="12">
+                            <Border
+                                Grid.Column="0"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                StrokeShape="RoundRectangle 20"
+                                Stroke="{AppThemeBinding Light={StaticResource LightBorder},
+                                                         Dark={StaticResource DarkBorder}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource LightBgSecondary},
+                                                                  Dark={StaticResource DarkBgSecondary}}">
+                                <Label
+                                    Text="in"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                                Dark={StaticResource DarkAccent}}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label
+                                    Text="LinkedIn"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextMuted},
+                                                                Dark={StaticResource DarkTextMuted}}" />
+                                <Label
+                                    Text="linkedin.com/in/ba-han"
+                                    FontSize="14"
+                                    FontFamily="OpenSansSemibold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding OpenUrlCommand}"
+                                            CommandParameter="https://www.linkedin.com/in/ba-han" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- CONTACT FORM CARD -->
+                <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="16">
+
+                        <!-- SUCCESS STATE -->
+                        <VerticalStackLayout
+                            IsVisible="{Binding Submitted}"
+                            Spacing="12"
+                            HorizontalOptions="Center"
+                            Padding="0,12">
+                            <Border
+                                WidthRequest="52"
+                                HeightRequest="52"
+                                StrokeShape="RoundRectangle 26"
+                                Stroke="{AppThemeBinding Light={StaticResource LightAccent},
+                                                         Dark={StaticResource DarkAccent}}"
+                                BackgroundColor="Transparent"
+                                HorizontalOptions="Center">
+                                <Label
+                                    Text="✓"
+                                    FontSize="24"
+                                    FontAttributes="Bold"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                                Dark={StaticResource DarkAccent}}" />
+                            </Border>
+
+                            <Label
+                                Text="Message submitted"
+                                FontSize="20"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                HorizontalTextAlignment="Center"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                            Dark={StaticResource DarkTextPrimary}}" />
+
+                            <Label
+                                Text="Thank you for reaching out. I'll get back to you as soon as possible."
+                                FontSize="14"
+                                HorizontalTextAlignment="Center"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                            Dark={StaticResource DarkTextSecondary}}" />
+
+                            <Button
+                                Text="Send another message"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding SendAnotherCommand}"
+                                Margin="0,6,0,0" />
+                        </VerticalStackLayout>
+
+                        <!-- FORM -->
+                        <VerticalStackLayout
+                            IsVisible="{Binding ShowForm}"
+                            Spacing="14">
+
+                            <!-- API ERROR BANNER -->
+                            <Border
+                                IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 8"
+                                Stroke="{AppThemeBinding Light={StaticResource LightErrorBorder},
+                                                         Dark={StaticResource DarkErrorBorder}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource LightErrorBg},
+                                                                  Dark={StaticResource DarkErrorBg}}">
+                                <Label
+                                    Text="{Binding ErrorMessage}"
+                                    FontSize="13"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightError},
+                                                            Dark={StaticResource DarkError}}" />
+                            </Border>
+
+                            <!-- Name -->
+                            <VerticalStackLayout Spacing="4">
+                                <Label
+                                    Text="Name"
+                                    FontSize="13"
+                                    FontFamily="OpenSansSemibold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Entry
+                                    Text="{Binding Name}"
+                                    Placeholder="Your name"
+                                    ReturnType="Next"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}"
+                                    PlaceholderColor="{AppThemeBinding Light={StaticResource LightTextMuted},
+                                                                       Dark={StaticResource DarkTextMuted}}" />
+                                <Label
+                                    Text="{Binding NameError}"
+                                    IsVisible="{Binding NameError, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightError},
+                                                                Dark={StaticResource DarkError}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Email -->
+                            <VerticalStackLayout Spacing="4">
+                                <Label
+                                    Text="Email"
+                                    FontSize="13"
+                                    FontFamily="OpenSansSemibold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Entry
+                                    Text="{Binding Email}"
+                                    Placeholder="you@example.com"
+                                    Keyboard="Email"
+                                    ReturnType="Next"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}"
+                                    PlaceholderColor="{AppThemeBinding Light={StaticResource LightTextMuted},
+                                                                       Dark={StaticResource DarkTextMuted}}" />
+                                <Label
+                                    Text="{Binding EmailError}"
+                                    IsVisible="{Binding EmailError, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightError},
+                                                                Dark={StaticResource DarkError}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Phone (Optional) -->
+                            <VerticalStackLayout Spacing="4">
+                                <Label
+                                    Text="Phone (Optional)"
+                                    FontSize="13"
+                                    FontFamily="OpenSansSemibold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Entry
+                                    Text="{Binding Phone}"
+                                    Placeholder="+95 9 123 456 789"
+                                    Keyboard="Telephone"
+                                    ReturnType="Next"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}"
+                                    PlaceholderColor="{AppThemeBinding Light={StaticResource LightTextMuted},
+                                                                       Dark={StaticResource DarkTextMuted}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Subject -->
+                            <VerticalStackLayout Spacing="4">
+                                <Label
+                                    Text="Subject"
+                                    FontSize="13"
+                                    FontFamily="OpenSansSemibold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Entry
+                                    Text="{Binding Subject}"
+                                    Placeholder="What would you like to discuss?"
+                                    ReturnType="Next"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}"
+                                    PlaceholderColor="{AppThemeBinding Light={StaticResource LightTextMuted},
+                                                                       Dark={StaticResource DarkTextMuted}}" />
+                                <Label
+                                    Text="{Binding SubjectError}"
+                                    IsVisible="{Binding SubjectError, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightError},
+                                                                Dark={StaticResource DarkError}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Message -->
+                            <VerticalStackLayout Spacing="4">
+                                <Label
+                                    Text="Message"
+                                    FontSize="13"
+                                    FontFamily="OpenSansSemibold"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+                                <Editor
+                                    Text="{Binding Message}"
+                                    Placeholder="Write your message here..."
+                                    HeightRequest="130"
+                                    AutoSize="TextChanges"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}"
+                                    PlaceholderColor="{AppThemeBinding Light={StaticResource LightTextMuted},
+                                                                       Dark={StaticResource DarkTextMuted}}" />
+                                <Label
+                                    Text="{Binding MessageError}"
+                                    IsVisible="{Binding MessageError, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightError},
+                                                                Dark={StaticResource DarkError}}" />
+                            </VerticalStackLayout>
+
+                            <!-- SUBMIT BUTTON -->
+                            <Button
+                                Text="Send Message"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding SubmitCommand}"
+                                IsEnabled="{Binding IsSubmitting, Converter={StaticResource InvertedBoolConverter}}"
+                                Margin="0,6,0,0" />
+
+                            <ActivityIndicator
+                                IsRunning="{Binding IsSubmitting}"
+                                IsVisible="{Binding IsSubmitting}"
+                                HorizontalOptions="Center"
+                                Color="{AppThemeBinding Light={StaticResource LightAccent},
+                                                        Dark={StaticResource DarkAccent}}" />
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- BOTTOM CTA -->
+                <Border Style="{StaticResource CardStyle}" Padding="16" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="12">
+                        <Label
+                            Text="EXPLORE"
+                            FontSize="12"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            CharacterSpacing="1.5"
+                            TextColor="{AppThemeBinding Light={StaticResource LightAccent},
+                                                        Dark={StaticResource DarkAccent}}" />
+                        <Label
+                            Text="Want to see what I've been building?"
+                            FontSize="20"
+                            FontFamily="OpenSansSemibold"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                        Dark={StaticResource DarkTextPrimary}}" />
+                        <Label
+                            Text="Take a look at some of my projects and development work."
+                            FontSize="14"
+                            TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                        Dark={StaticResource DarkTextSecondary}}" />
+                        <Button
+                            Text="View Projects"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding GoToProjectsCommand}"
+                            Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- FOOTER -->
+        <views:FooterView Grid.Row="1" />
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:views="clr-namespace:BahanPortfolio.MAUI.Views"
+    xmlns:models="clr-namespace:BahanPortfolio.MAUI.Models"
+    xmlns:vm="clr-namespace:BahanPortfolio.MAUI.ViewModels"
+    x:Class="BahanPortfolio.MAUI.Views.ProjectsPage"
+    x:Name="ProjectsPageRoot"
+    x:DataType="vm:ProjectsViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding
+        Light={StaticResource LightBgPrimary},
+        Dark={StaticResource DarkBgPrimary}}">
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior
+            StatusBarColor="{AppThemeBinding
+                Light={StaticResource LightBgPrimary},
+                Dark={StaticResource DarkBgPrimary}}"
+            StatusBarStyle="{AppThemeBinding Light=DarkContent, Dark=LightContent}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="*,Auto">
+        <RefreshView
+            Grid.Row="0"
+            IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
+            Command="{Binding RefreshProjectsCommand}"
+            RefreshColor="{StaticResource LightAccent}">
+
+            <CollectionView
+                ItemsSource="{Binding Projects}"
+                SelectionMode="None"
+                Margin="20,16,20,12">
+
+                <!-- PAGE HEADER, LOADER & ERROR BANNER -->
+                <CollectionView.Header>
+                    <VerticalStackLayout Spacing="16" Margin="0,0,0,16">
+                        <VerticalStackLayout Spacing="6">
+                            <Label
+                                Text="My Projects"
+                                FontSize="28"
+                                FontFamily="OpenSansSemibold"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                        Dark={StaticResource DarkTextPrimary}}" />
+
+                            <Label
+                                Text="Here are some of the projects I have worked on."
+                                FontSize="14"
+                                TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                        Dark={StaticResource DarkTextSecondary}}" />
+                        </VerticalStackLayout>
+
+                        <!-- INITIAL LOADING INDICATOR -->
+                        <ActivityIndicator
+                            IsRunning="{Binding IsBusy}"
+                            IsVisible="{Binding IsBusy}"
+                            HorizontalOptions="Center"                        
+                            Color="{AppThemeBinding Light={StaticResource LightAccent},
+                                                    Dark={StaticResource DarkAccent}}" />
+
+                        <!-- ERROR BANNER -->
+                        <Border
+                            IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotEmptyConverter}}"
+                            Padding="12"
+                            StrokeShape="RoundRectangle 8"
+                            Stroke="{AppThemeBinding Light={StaticResource LightErrorBorder},
+                                                     Dark={StaticResource DarkErrorBorder}}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightErrorBg},
+                                                              Dark={StaticResource DarkErrorBg}}">
+                            <Label
+                                Text="{Binding ErrorMessage}"
+                                FontSize="13"
+                                TextColor="{AppThemeBinding Light={StaticResource LightError},
+                                                        Dark={StaticResource DarkError}}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </CollectionView.Header>
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="18" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Project">
+                        <Border
+                            Style="{StaticResource CardStyle}"
+                            Padding="0"
+                            StrokeShape="RoundRectangle 12">
+
+                            <VerticalStackLayout Spacing="0">
+                                <!-- TOP COVER IMAGE -->
+                                <Image
+                                    Source="{Binding ImageUrl, Converter={StaticResource ProjectImageUrlConverter}}"
+                                    IsVisible="{Binding ImageUrl, Converter={StaticResource IsStringNotEmptyConverter}}"
+                                    HeightRequest="180"
+                                    Aspect="AspectFill"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource LightBgSecondary},
+                                                                      Dark={StaticResource DarkBgSecondary}}" />
+
+                                <!-- CARD BODY -->
+                                <VerticalStackLayout Padding="16" Spacing="10">
+
+                                    <!-- TITLE + PERIOD ROW -->
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <Label
+                                            Grid.Column="0"
+                                            Text="{Binding Title}"
+                                            FontSize="18"
+                                            FontFamily="OpenSansSemibold"
+                                            FontAttributes="Bold"
+                                            LineBreakMode="TailTruncation"
+                                            TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                    Dark={StaticResource DarkTextPrimary}}" />
+
+                                        <Label
+                                            Grid.Column="1"
+                                            Text="{Binding PeriodText}"
+                                            FontSize="12"
+                                            VerticalOptions="Center"
+                                            TextColor="{AppThemeBinding Light={StaticResource LightTextMuted},
+                                                                    Dark={StaticResource DarkTextMuted}}" />
+                                    </Grid>
+
+                                    <!-- DESCRIPTION -->
+                                    <Label
+                                        Text="{Binding Description}"
+                                        FontSize="14"
+                                        MaxLines="3"
+                                        LineBreakMode="TailTruncation"
+                                        TextColor="{AppThemeBinding Light={StaticResource LightTextSecondary},
+                                                                    Dark={StaticResource DarkTextSecondary}}" />
+
+                                    <!-- TECHNOLOGIES -->
+                                    <Label
+                                        Text="{Binding Technologies}"
+                                        FontSize="13"
+                                        FontFamily="OpenSansSemibold"
+                                        FontAttributes="Bold"
+                                        TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary},
+                                                                Dark={StaticResource DarkTextPrimary}}" />
+
+                                    <!-- ACTION BUTTONS ROW -->
+                                    <Grid
+                                        ColumnDefinitions="*,*,*"
+                                        ColumnSpacing="8"
+                                        Margin="0,6,0,0">
+                                        <Button
+                                            Grid.Column="0"
+                                            Text="View Details"
+                                            Style="{StaticResource SecondaryButton}"
+                                            FontSize="12"
+                                            HeightRequest="38"
+                                            Padding="6,0"
+                                            x:DataType="{x:Null}"
+                                            Command="{Binding Source={x:Reference ProjectsPageRoot}, Path=BindingContext.ViewDetailsCommand}"
+                                            CommandParameter="{Binding .}" />
+
+                                        <Button
+                                            Grid.Column="1"
+                                            Text="View Project"
+                                            Style="{StaticResource SecondaryButton}"
+                                            FontSize="12"
+                                            HeightRequest="38"
+                                            Padding="6,0"
+                                            x:DataType="{x:Null}"
+                                            Command="{Binding Source={x:Reference ProjectsPageRoot}, Path=BindingContext.OpenUrlCommand}"
+                                            CommandParameter="{Binding ProjectUrl}" />
+
+                                        <Button
+                                            Grid.Column="2"
+                                            Text="GitHub"
+                                            Style="{StaticResource SecondaryButton}"
+                                            FontSize="12"
+                                            HeightRequest="38"
+                                            Padding="6,0"
+                                            x:DataType="{x:Null}"
+                                            Command="{Binding Source={x:Reference ProjectsPageRoot}, Path=BindingContext.OpenUrlCommand}"
+                                            CommandParameter="{Binding GithubUrl}" />
+                                    </Grid>
+
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- FOOTER -->
+        <views:FooterView Grid.Row="1" />
+    </Grid>
+
+</ContentPage>

@@ -307,30 +307,31 @@
 ======================================== */
 
 .project-content {
-  max-width: 850px;
+  width: 100%;
+  max-width: none;
+}
+
+.project-description {
+  width: 100%;
+  max-width: none;
 }
 
 .project-description h2 {
-  margin: 0 0 18px;
-
+  margin: 0 0 14px;
   font-size: 30px;
-
+  line-height: 1.25;
   letter-spacing: -0.02em;
-
   color: var(--color-text-primary);
-
   transition: color 0.25s ease;
 }
 
 .project-description p {
-  margin: 0;
-
+  margin: 0 0 28px;
   color: var(--color-text-secondary);
-
-  font-size: 17px;
-
-  line-height: 1.9;
-
+  font-size: 16px;
+  line-height: 1.65;
+  text-align: justify;
+  overflow-wrap: anywhere;
   transition: color 0.25s ease;
 }
 

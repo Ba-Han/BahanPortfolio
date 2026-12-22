@@ -354,11 +354,6 @@
   transform: translateX(4px);
 }
 
-
-/* ========================================
-   FEATURED PROJECTS
-======================================== */
-
 /* ========================================
    FEATURED PROJECTS
 ======================================== */
@@ -449,6 +444,16 @@
   color: var(--color-text-secondary);
   line-height: 1.6;
   flex: 1;
+}
+
+.project-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
 }
 
 .technologies {
